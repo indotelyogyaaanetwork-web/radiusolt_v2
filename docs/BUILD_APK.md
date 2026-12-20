@@ -1,6 +1,6 @@
 # Build & Install Aplikasi Android (APK)
 
-Panduan lengkap membangun **aplikasi Android KusumaVision NMS** ([`mobile/`](../mobile/), Flutter)
+Panduan lengkap membangun **aplikasi Android Radius OLT** ([`mobile/`](../mobile/), Flutter)
 **dari nol** — termasuk memasang toolchain (JDK, Android SDK, Flutter), spek minimum, menandatangani
 (signing), dan memasang APK di HP.
 
@@ -40,7 +40,7 @@ menghasilkan satu `app-release.apk` universal yang lebih besar.
 
 **Versi toolchain yang dipakai proyek:** Flutter **3.44** (Dart SDK `^3.12.2`), **JDK 17**, Android
 SDK (platform android-35/36, build-tools 35/36), Gradle 9.x, AGP 9.x, Kotlin 2.3.x.
-`applicationId` = `net.kusumavision.nms`, minSdk = bawaan Flutter (`flutter.minSdkVersion` = **API 24,
+`applicationId` = `net.radiusolt.olt`, minSdk = bawaan Flutter (`flutter.minSdkVersion` = **API 24,
 Android 7.0** di Flutter 3.44; Firebase Messaging sendiri butuh ≥ API 23). Versi aplikasi saat ini:
 **1.9.0+30** (`mobile/pubspec.yaml`).
 
@@ -179,7 +179,7 @@ API_BASE_URL=https://nms.domain-anda.com/api/v1 bash bin/build-apk.sh
 ```
 
 Skrip menjalankan analisis Flutter, membangun APK arm64 dan arm32, lalu menyalinnya ke
-`public/downloads/kusumavision-nms.apk` dan `public/downloads/kusumavision-nms-arm32.apk`.
+`public/downloads/radius-olt.apk` dan `public/downloads/radius-olt-arm32.apk`.
 Jalankan dari checkout yang ingin Anda gunakan untuk melayani unduhan karena berkas tujuan ditimpa.
 
 Skrip sudah menyetel `JAVA_HOME`, `ANDROID_SDK_ROOT`, dan `PATH` ke `/opt` — sesuaikan bila toolchain
@@ -233,7 +233,7 @@ tak bisa merilis update yang dianggap "aplikasi sama" oleh Android.
 ## 7. Install APK di HP
 
 1. **Dapatkan APK-nya:**
-   - **Dari server NMS** (paling mudah): buka `https://<host-nms>/downloads/kusumavision-nms.apk` di
+   - **Dari server NMS** (paling mudah): buka `https://<host-nms>/downloads/radius-olt.apk` di
      browser HP, atau lewat tombol unduh APK di **Pengaturan** web. (Ini hasil salinan `bin/build-apk.sh`.)
    - Atau salin file `app-release.apk` via kabel/USB/Bluetooth/chat.
 2. **Izinkan instalasi dari sumber tak dikenal:** saat membuka APK, Android meminta izin

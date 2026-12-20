@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kusumavision_nms/core/onu_status.dart';
-import 'package:kusumavision_nms/models/onu.dart';
-import 'package:kusumavision_nms/theme/app_theme.dart';
+import 'package:radius_olt/core/onu_status.dart';
+import 'package:radius_olt/models/onu.dart';
+import 'package:radius_olt/theme/app_theme.dart';
 
 /// Taksonomi status ONU — ejaan kodenya beda per family OLT, jadi yang diuji di
 /// sini adalah nilai mentah persis seperti yang dikirim tiap OLT di lapangan.

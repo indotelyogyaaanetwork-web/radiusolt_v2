@@ -33,7 +33,7 @@ let sidebarMediaQuery = null;
 
 const can = computed(() => page.props.auth?.can ?? {});
 const isDemo = computed(() => Boolean(can.value.is_demo));
-const appName = computed(() => page.props.branding?.name ?? 'KusumaVision');
+const appName = computed(() => page.props.branding?.name ?? 'Radius OLT');
 // Atribusi pemilik permanen (dari konstanta backend, bukan Settings). Lihat GeneralSetting::OWNER.
 const owner = computed(() => page.props.branding?.owner ?? 'PT Berkah Media Kusuma Vision');
 const copyrightYear = computed(() => page.props.branding?.copyright_year ?? '2026');

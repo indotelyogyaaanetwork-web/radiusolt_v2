@@ -49,9 +49,9 @@ class TelnetSessionUrlTest extends TestCase
         config(['telnet.ws_url' => '/telnet-ws']);
 
         $response = $this->actingAs($this->admin())
-            ->post('https://nms.kusumavision.net/smartolt/'.$this->olt()->id.'/telnet/token');
+            ->post('https://nms.radiusolt.net/smartolt/'.$this->olt()->id.'/telnet/token');
 
         $response->assertOk();
-        $this->assertStringStartsWith('wss://nms.kusumavision.net/telnet-ws?token=', $response->json('ws_url'));
+        $this->assertStringStartsWith('wss://nms.radiusolt.net/telnet-ws?token=', $response->json('ws_url'));
     }
 }

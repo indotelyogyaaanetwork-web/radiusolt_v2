@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kusumavision_nms/models/onu.dart';
+import 'package:radius_olt/models/onu.dart';
 
 void main() {
   test('Onu.title memilih nama pelanggan → SN → interface', () {

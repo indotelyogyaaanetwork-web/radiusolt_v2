@@ -31,7 +31,7 @@ Thumbs.db
 .snap.env
 
 # artefak distribusi Docker (di-generate ulang, jangan commit — bulky)
-/kusumavision-nms-docker.zip
-/kusumavision-nms-image.tar
-/kusumavision-nms-image.tar.gz
+/radius-olt-docker.zip
+/radius-olt-image.tar
+/radius-olt-image.tar.gz
 public/downloads/*.apk

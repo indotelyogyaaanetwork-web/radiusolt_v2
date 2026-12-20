@@ -1,6 +1,6 @@
-# Panduan OLT C-Data EPON & GPON — KusumaVision NMS
+# Panduan OLT C-Data EPON & GPON — Radius OLT
 
-> Referensi integrasi OLT **C-Data** (EPON dan GPON) di **KusumaVision NMS**. Fokus: **OID** yang dipakai dan **fitur/kapabilitas** per family, lengkap dengan command CLI untuk operasi yang tidak bisa lewat SNMP. Isi sudah dipetakan ke kelas/route/halaman nyata repo ini (bukan draf blueprint dari project lain).
+> Referensi integrasi OLT **C-Data** (EPON dan GPON) di **Radius OLT**. Fokus: **OID** yang dipakai dan **fitur/kapabilitas** per family, lengkap dengan command CLI untuk operasi yang tidak bisa lewat SNMP. Isi sudah dipetakan ke kelas/route/halaman nyata repo ini (bukan draf blueprint dari project lain).
 >
 > Companion: [SMARTOLT_ZTE_C300_C320_C600_GUIDE.md](SMARTOLT_ZTE_C300_C320_C600_GUIDE.md), [SMARTOLT_HIOSO_GUIDE.md](SMARTOLT_HIOSO_GUIDE.md), [handbook/17-cdata-gpon-snmp-walk.md](handbook/17-cdata-gpon-snmp-walk.md), [handbook/08-snmp-polling.md](handbook/08-snmp-polling.md).
 >

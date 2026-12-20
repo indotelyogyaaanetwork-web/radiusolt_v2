@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:kusumavision_nms/core/icons.dart';
+import 'package:radius_olt/core/icons.dart';
 
 import '../../core/api/api_exception.dart';
 import '../../core/odp_colors.dart';

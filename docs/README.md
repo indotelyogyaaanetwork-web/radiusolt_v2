@@ -1,4 +1,4 @@
-# Peta Dokumentasi — KusumaVision NMS
+# Peta Dokumentasi — Radius OLT
 
 *Documentation map — every guide in this repository, grouped by who it is for.*
 
@@ -97,5 +97,5 @@ V-Sol tidak didukung; HsAirPo (OEM 12170 berlabel HSGQ) dihapus 29 Sep 2026.
 - [mobile/DESIGN_REVAMP_PLAN.md](../mobile/DESIGN_REVAMP_PLAN.md) — rencana & prinsip desain aplikasi Android.
   *Android app design plan.*
 - [WORKLOG.md](../WORKLOG.md) — riwayat pekerjaan, entri terbaru di atas. *Change history, newest first.*
-- [KusumaVision_NMS_PRD.md](KusumaVision_NMS_PRD.md) — visi produk awal; **bukan** cakupan nyata kode.
+- [Radius_OLT_PRD.md](Radius_OLT_PRD.md) — visi produk awal; **bukan** cakupan nyata kode.
   *Original product vision, not the built scope.*

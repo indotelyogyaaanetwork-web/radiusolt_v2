@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# check-requirements.sh — Verifikasi requirement & status deployment KusumaVision NMS.
+# check-requirements.sh — Verifikasi requirement & status deployment Radius OLT.
 #
 #   bash scripts/check-requirements.sh [--lang en|id]
 #
@@ -118,7 +118,7 @@ check_supervisor() {
   if [ "$state" = "RUNNING" ]; then ok "daemon $prog: RUNNING"; else warn "daemon $prog: ${state:-$(t "tidak terdaftar" "not registered")}"; fi
 }
 
-printf "%s\n" "KusumaVision NMS — requirement & deployment check"
+printf "%s\n" "Radius OLT — requirement & deployment check"
 printf "%s\n" "================================================="
 
 section "$(t "Tools (wajib)" "Tools (required)")"
@@ -171,9 +171,9 @@ check_service "PostgreSQL" postgresql
 check_service "Redis"      redis-server
 check_service "Nginx"      nginx
 check_service "Supervisor" supervisor
-check_supervisor kusumavision-worker
-check_supervisor kusumavision-scheduler
-check_supervisor kusumavision-telnet-proxy
+check_supervisor radiusolt-worker
+check_supervisor radiusolt-scheduler
+check_supervisor radiusolt-telnet-proxy
 
 section "$(t "Ringkasan" "Summary")"
 if [ "$warnings" -gt 0 ]; then

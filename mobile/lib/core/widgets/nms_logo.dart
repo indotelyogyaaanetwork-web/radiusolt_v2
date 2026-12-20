@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-/// Logomark KusumaVision NMS: huruf «K» daun (tiga sapuan berbentuk daun) yang ujung-ujungnya
+/// Logomark Radius OLT: huruf «K» daun (tiga sapuan berbentuk daun) yang ujung-ujungnya
 /// menjadi **simpul jaringan**: batang = feeder dari OLT, dua lengan = serat
 /// distribusi, titik di tiap ujung = ODP/ONU. Satu painter untuk logo di aplikasi,
 /// ikon launcher, dan ikon notifikasi (dirender oleh `test/tools/render_icons_test.dart`).
@@ -70,7 +70,7 @@ class NmsLogo extends StatelessWidget {
       SizedBox.square(dimension: size, child: CustomPaint(painter: NmsLogoPainter(color: color, nodes: nodes)));
 }
 
-/// Warna merek ikon (tetap, tidak ikut tema): cyan KusumaVision NMS.
+/// Warna merek ikon (tetap, tidak ikut tema): cyan Radius OLT.
 class NmsBrand {
   static const cyanLight = Color(0xFF22D3EE); // cyan-400
   static const cyan = Color(0xFF0891B2); // cyan-600

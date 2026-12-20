@@ -1,5 +1,5 @@
 @echo off
-REM KusumaVision NMS - nyalakan (Windows). Double-click file ini.
+REM Radius OLT - nyalakan (Windows). Double-click file ini.
 setlocal
 cd /d "%~dp0"
 
@@ -9,7 +9,7 @@ if not exist ".env" (
   echo PENTING: buka .env dan ubah DB_PASSWORD sebelum dipakai produksi.
 )
 
-echo Menjalankan KusumaVision NMS ^(docker compose^)...
+echo Menjalankan Radius OLT ^(docker compose^)...
 docker compose up -d --build
 if errorlevel 1 (
   echo.
@@ -19,7 +19,7 @@ if errorlevel 1 (
 )
 
 echo.
-echo KusumaVision NMS aktif. Membuka browser...
+echo Radius OLT aktif. Membuka browser...
 start "" http://localhost:8080
 echo ^(Jika APP_PORT di .env diubah, buka http://localhost:PORT sesuai nilai itu^)
 pause

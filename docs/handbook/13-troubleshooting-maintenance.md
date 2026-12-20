@@ -19,14 +19,14 @@ Format: **Gejala → Penyebab umum → Solusi**. Untuk hardening host & perintah
   chown root:www-data .env && chmod 640 .env
   php artisan config:cache
   php artisan queue:restart
-  supervisorctl restart kusumavision-telnet-proxy
+  supervisorctl restart radiusolt-telnet-proxy
   ```
 
 ### Perubahan kode job/service tidak berefek di prod
-- **Penyebab**: daemon supervisor long-lived (`kusumavision-worker`, telnet proxy) masih
+- **Penyebab**: daemon supervisor long-lived (`radiusolt-worker`, telnet proxy) masih
   memakai kode lama.
 - **Solusi**: `php artisan queue:restart` dan/atau
-  `supervisorctl restart kusumavision-telnet-proxy`.
+  `supervisorctl restart radiusolt-telnet-proxy`.
 
 ### Tombol baru "mati diam" / rute baru 404 padahal test hijau
 - **Penyebab**: produksi memakai **route cache** (`bootstrap/cache/routes-v7.php`, mencakup web **dan**
@@ -49,7 +49,7 @@ Format: **Gejala → Penyebab umum → Solusi**. Untuk hardening host & perintah
   oleh worker tanpa locale pengguna. Rute `api` (aplikasi) tak memasang `SetLocale` → selalu `id`.
   Daemon `telnet-proxy` memakai `users.locale` pemilik tiket.
 - Perubahan `lang/*.php` langsung berlaku di web, tapi worker/daemon yang menampilkan pesan perlu
-  `queue:restart` / restart `kusumavision-telnet-proxy`; perubahan JSON frontend perlu `npm run build`.
+  `queue:restart` / restart `radiusolt-telnet-proxy`; perubahan JSON frontend perlu `npm run build`.
 
 ### Test "nyasar" ke PostgreSQL / DB produksi
 - **Penyebab**: config ter-cache dimuat lebih dulu saat boot dan **menang** atas `<env>` di
@@ -125,8 +125,8 @@ di-commit ikut hilang, dan gejalanya baru terlihat setelah build berikutnya.
 
 ### Data live OLT/ONU tidak ter-refresh otomatis
 - **Cek berurutan**:
-  1. Scheduler jalan? `supervisorctl status kusumavision-scheduler` (atau cron `schedule:run`).
-  2. Worker jalan? `supervisorctl status kusumavision-worker`.
+  1. Scheduler jalan? `supervisorctl status radiusolt-scheduler` (atau cron `schedule:run`).
+  2. Worker jalan? `supervisorctl status radiusolt-worker`.
   3. OLT `polling_enabled = true`? `last_polled_at` bergerak?
   4. Lihat `polling_events` (kind `olt_poll`/`rx_poll`, kolom `success`/`message`).
 - Refresh manual dari UI tetap bekerja (sinkron), itu bukti SNMP path OK walau scheduler mati.
@@ -190,7 +190,7 @@ di-commit ikut hilang, dan gejalanya baru terlihat setelah build berikutnya.
 
 ### Terminal telnet browser tak konek
 - **Cek**:
-  1. Daemon hidup? `supervisorctl status kusumavision-telnet-proxy`.
+  1. Daemon hidup? `supervisorctl status radiusolt-telnet-proxy`.
   2. `TELNET_PROXY_WS_URL` benar (prod: `wss://domain/telnet-ws`; dev kosong → `ws://host:6002`).
   3. nginx mem-proxy `/telnet-ws` ke `127.0.0.1:6002` (Upgrade/Connection headers).
   4. OLT `cli_transport=telnet` + kredensial terisi (kalau tidak: token 422, proxy 403).

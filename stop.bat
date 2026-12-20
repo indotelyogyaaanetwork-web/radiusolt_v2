@@ -1,8 +1,8 @@
 @echo off
-REM KusumaVision NMS - hentikan (Windows). Data tetap tersimpan di volume.
+REM Radius OLT - hentikan (Windows). Data tetap tersimpan di volume.
 setlocal
 cd /d "%~dp0"
-echo Menghentikan KusumaVision NMS...
+echo Menghentikan Radius OLT...
 docker compose down
 echo.
 echo Dihentikan. Data (DB/upload/log) tetap aman.

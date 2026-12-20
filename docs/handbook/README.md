@@ -1,6 +1,6 @@
-# KusumaVision NMS — Developer Handbook
+# Radius OLT — Developer Handbook
 
-Dokumentasi teknis lengkap untuk **KusumaVision NMS** — FTTH/GPON Network Management System
+Dokumentasi teknis lengkap untuk **Radius OLT** — FTTH/GPON Network Management System
 (SmartOLT/NetNumen alternative) milik **PT BERKAH MEDIA KUSUMA VISION (BMKV)** untuk mengelola
 OLT ZTE GPON (C300/C320/C600), C-Data EPON/GPON, dan HiOSO EPON, provisioning ONU, peta ODP,
 alarm, REST API, dan aplikasi Android.
@@ -9,7 +9,7 @@ Handbook ini ditujukan untuk developer/maintainer agar mudah **menambah fitur**,
 **maintenance**, dan **troubleshooting** tanpa harus membaca seluruh kode lebih dulu.
 
 > ⚠️ **Tentang scope.** Dokumen ini mendeskripsikan **kode yang benar-benar ada** di repo, bukan
-> visi di `KusumaVision_NMS_PRD.md`. Bagian yang masih berupa blueprint/PRD ditandai eksplisit.
+> visi di `Radius_OLT_PRD.md`. Bagian yang masih berupa blueprint/PRD ditandai eksplisit.
 > Sumber kebenaran sintaks CLI ZTE tetap `SMARTOLT_ZTE_C300_C320_C600_GUIDE.md` di root `docs/`.
 
 ---
@@ -88,6 +88,6 @@ Handbook ini ditujukan untuk developer/maintainer agar mudah **menambah fitur**,
 - [`docs/SMARTOLT_ZTE_C300_C320_C600_GUIDE.md`](../SMARTOLT_ZTE_C300_C320_C600_GUIDE.md) — referensi CLI ZTE;
   [`docs/SMARTOLT_ZTE_C600_GUIDE.md`](../SMARTOLT_ZTE_C600_GUIDE.md) + `docs/ZTE_C600_*.md` — C600 (terverifikasi).
 - [`docs/SMARTOLT_CDATA_GUIDE.md`](../SMARTOLT_CDATA_GUIDE.md), [`docs/SMARTOLT_HIOSO_GUIDE.md`](../SMARTOLT_HIOSO_GUIDE.md) — C-Data & HiOSO.
-- [`docs/KusumaVision_NMS_PRD.md`](../KusumaVision_NMS_PRD.md) — visi/PRD (bukan scope nyata).
+- [`docs/Radius_OLT_PRD.md`](../Radius_OLT_PRD.md) — visi/PRD (bukan scope nyata).
 - PDF-PDF ZTE C600 di folder `docs/` — bahan riset vendor, **tidak terverifikasi**; jangan dipakai
   sebagai sumber OID.

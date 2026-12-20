@@ -1,4 +1,4 @@
-# Panduan Instalasi KusumaVision NMS
+# Panduan Instalasi Radius OLT
 
 Dokumen ini adalah **titik awal** instalasi. Ikuti 3 langkah: **(1)** pilih jalur yang cocok untuk
 Anda, **(2)** pastikan spek minimum terpenuhi, **(3)** ikuti langkah jalur pilihan. Setiap jalur
@@ -95,10 +95,10 @@ mendaftarkan daemon Supervisor + Nginx site, dan opsional membuat akun admin.
 
 ```bash
 cd /var/www
-sudo mkdir -p KusumaVisionNMS
-sudo chown "$USER:$USER" KusumaVisionNMS
-git clone https://github.com/Masamune21-dev/KusumaVisionNMS.git KusumaVisionNMS
-cd KusumaVisionNMS
+sudo mkdir -p RadiusOLT
+sudo chown "$USER:$USER" RadiusOLT
+git clone https://github.com/indotelyogyaaanetwork-web/radiusolt_v2.git RadiusOLT
+cd RadiusOLT
 
 sudo bash install.sh                 # interaktif — ditanya bahasa, APP_URL, DB, akun admin
 sudo bash install.sh --lang en       # lewati pertanyaan bahasa: installer & aplikasi berbahasa Inggris
@@ -161,8 +161,8 @@ composer dev            # serve + queue + logs + vite
   - Tanpa `--role=admin` akun dibuat sebagai **operator** (tak bisa membuka Pengaturan & Users). Password
     minimal 8 karakter. Akun yang terlanjur operator dinaikkan dari menu **Users** oleh admin lain, atau
     bila belum ada admin sama sekali:
-    `sudo -u postgres psql -d kusumavision_nms -c "UPDATE users SET role='admin' WHERE email='admin@example.com';"`
-    (Docker: `docker compose exec db psql -U kusumavision -d kusumavision_nms -c "…"`).
+    `sudo -u postgres psql -d radius_olt -c "UPDATE users SET role='admin' WHERE email='admin@example.com';"`
+    (Docker: `docker compose exec db psql -U radiusolt -d radius_olt -c "…"`).
 - **Cek sehat.** `bash scripts/check-requirements.sh` (Jalur B/C) atau `docker compose ps` (Jalur A).
 - **Tambah OLT pertama.** Login → menu **SmartOLT** → tambah OLT → **Test SNMP**.
 - **HTTPS (disarankan).** `install.sh` hanya memasang HTTP port 80. Pasang HTTPS dengan salah satu
@@ -214,7 +214,7 @@ CGO_ENABLED=0 go build -mod=mod -trimpath -ldflags='-s -w' -o bin/kv-snmp-poller
 php artisan migrate --force
 php artisan optimize:clear && php artisan optimize
 php artisan queue:restart
-sudo supervisorctl restart kusumavision-telnet-proxy
+sudo supervisorctl restart radiusolt-telnet-proxy
 ```
 
 Lalu muat ulang browser dengan Ctrl+Shift+R (nama berkas aset berubah).
@@ -227,7 +227,7 @@ Lalu muat ulang browser dengan Ctrl+Shift+R (nama berkas aset berubah).
 **Alamat OLT kini dibatasi** supaya server NMS tak dipakai sebagai jembatan ke jaringan internal (CLI telnet,
 proxy telnet browser, dan klien web HSGQ semuanya membuka soket ke `ip:cli_port` OLT). Yang selalu ditolak:
 `0.0.0.0/8`, loopback, link-local (termasuk `169.254.169.254`), multicast/cadangan, dan alamat server NMS sendiri.
-Setelah update, `php artisan config:cache` dan restart `kusumavision-worker` + `kusumavision-telnet-proxy`.
+Setelah update, `php artisan config:cache` dan restart `radiusolt-worker` + `radiusolt-telnet-proxy`.
 
 - Ada layanan yang **tidak pernah** menjadi OLT (host ACS/TR-069, VLAN manajemen, jaringan kantor)? Tambahkan ke
   `NMS_OLT_BLOCKED_CIDRS` (CIDR, dipisah koma).
@@ -253,7 +253,7 @@ sudo apt update
 sudo apt-get install --only-upgrade $(dpkg-query -W -f='${db:Status-Abbrev} ${Package}\n' 'php8.3*' | awk '/^ii/{print $2}')
 php -v                                   # harus 8.3.36 atau lebih baru
 sudo systemctl restart php8.3-fpm
-sudo supervisorctl restart kusumavision-worker kusumavision-scheduler kusumavision-telnet-proxy
+sudo supervisorctl restart radiusolt-worker radiusolt-scheduler radiusolt-telnet-proxy
 ```
 
 Ganti `8.3` bila memasang versi lain lewat `PHP_VERSION`. Saat paket dibongkar, PHP-FPM berhenti beberapa detik

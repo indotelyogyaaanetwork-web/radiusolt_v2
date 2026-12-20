@@ -8,7 +8,7 @@
 #
 #   php artisan test            -> BAHAYA. Cached config dibaca lebih dulu dan MENANG atas
 #                                 <env DB_CONNECTION="sqlite"> di phpunit.xml, jadi koneksi
-#                                 resolve ke pgsql "kusumavision_nms" — database produksi.
+#                                 resolve ke pgsql "radius_olt" — database produksi.
 #                                 Test ber-RefreshDatabase akan menghapus isinya.
 #   php artisan config:clear    -> DB aman, tapi cache config produksi ikut terhapus dan
 #                                 tidak pernah dipulihkan; situs jalan tanpa cache setelahnya.

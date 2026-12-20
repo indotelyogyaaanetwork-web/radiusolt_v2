@@ -2,10 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kusumavision_nms/app.dart';
-import 'package:kusumavision_nms/core/widgets/kv_art.dart';
-import 'package:kusumavision_nms/theme/app_theme.dart';
-import 'package:kusumavision_nms/theme/theme_controller.dart';
+import 'package:radius_olt/app.dart';
+import 'package:radius_olt/core/widgets/kv_art.dart';
+import 'package:radius_olt/theme/app_theme.dart';
+import 'package:radius_olt/theme/theme_controller.dart';
 
 import 'support/fake_app.dart';
 
@@ -31,7 +31,7 @@ void main() {
     expect(_backdropColor(t), AppPalette.dark.bg);
     final scrollBefore = t.state<ScrollableState>(find.byType(Scrollable).first);
 
-    final container = ProviderScope.containerOf(t.element(find.byType(KusumaVisionApp)));
+    final container = ProviderScope.containerOf(t.element(find.byType(Radius OLTApp)));
     await t.runAsync(() => container.read(themeModeProvider.notifier).set(ThemeMode.light));
     await t.pump();
 

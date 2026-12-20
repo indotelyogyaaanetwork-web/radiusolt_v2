@@ -19,7 +19,7 @@ class DemoSeederTest extends TestCase
     {
         $this->seed(DemoSeeder::class);
 
-        $demo = User::where('email', 'demo@kusumavision.test')->first();
+        $demo = User::where('email', 'demo@radiusolt.test')->first();
         $this->assertNotNull($demo);
         $this->assertSame(UserRole::Demo, $demo->role);
 
@@ -39,7 +39,7 @@ class DemoSeederTest extends TestCase
         $this->seed(DemoSeeder::class);
 
         $admin = User::factory()->admin()->create();
-        $demo = User::where('email', 'demo@kusumavision.test')->first();
+        $demo = User::where('email', 'demo@radiusolt.test')->first();
 
         // Admin (user nyata) hanya melihat OLT nyata, tidak melihat OLT demo.
         $this->actingAs($admin)

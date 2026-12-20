@@ -1,4 +1,4 @@
-# Rencana Rombak Total UI/UX — Aplikasi Mobile KusumaVision NMS
+# Rencana Rombak Total UI/UX — Aplikasi Mobile Radius OLT
 
 > ⚠️ **Pembaruan 25 Sep 2026:** latar aurora + node-fiber beranimasi **dihapus** atas permintaan user —
 > diganti latar statis `KvBackdrop` + ilustrasi SVG sendiri (`core/widgets/kv_art.dart`,
@@ -79,7 +79,7 @@ Layer dari belakang ke depan:
 
 | Layar | Rombakan utama |
 |---|---|
-| **Splash** (`splash_screen.dart`) | Rive: **radio-tower memancar sinyal** + reveal wordmark "KusumaVision NMS" (Sora), progress halus. |
+| **Splash** (`splash_screen.dart`) | Rive: **radio-tower memancar sinyal** + reveal wordmark "Radius OLT" (Sora), progress halus. |
 | **Login** (`login_screen.dart`) | `AuroraBackground`; kartu glass v2 dengan blur; logo tower Rive animatif; field floating-label + ikon; error inline animatif; tombol dengan state loading + haptic. |
 | **Dashboard** (`dashboard_screen.dart`) | Hero **`SignalRing`** besar (% ONU online, count-up) di atas aurora; 4 stat card dengan **count-up + stagger masuk**; donut/segmented alarm animatif; salam + waktu. Fokus data-viz sebagai hero. |
 | **OLT list** (`olt_list_screen.dart`) | Kartu OLT **staggered**; `StatusDot` pulse; mini-sparkline/health; badge vendor (ZTE/C-Data/HiOSO) berwarna; tap → shared-element ke detail. |

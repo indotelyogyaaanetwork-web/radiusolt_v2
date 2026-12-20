@@ -1,4 +1,4 @@
-# Panduan SmartOLT ZTE C300 / C320 / C600 (ZXA10) — KusumaVision NMS
+# Panduan SmartOLT ZTE C300 / C320 / C600 (ZXA10) — Radius OLT
 
 Terakhir diperbarui: 1 Oktober 2026
 
@@ -7,9 +7,9 @@ Terakhir diperbarui: 1 Oktober 2026
 > kolom Deskripsi saat registrasi (§5.3), Bind ONU terverifikasi live (§5.6a), matikan/nyalakan port PON (§5.6b);
 > matriks capability (§11) mengikuti `SmartOltSupport::capabilities()`.
 
-Dokumen ini adalah **referensi otoritatif** integrasi OLT ZTE GPON ZXA10 (C300, C320, **dan C600 Titan**) di dalam **KusumaVision NMS** (Laravel 12 + Vue 3/Inertia). Berisi spec SNMP, OID map, CLI command, encoding ifIndex composite, parser value, transport telnet, flow provisioning/reconfigure/reboot/profile, capability matrix, data model, route, dan halaman UI — **sesuai kode yang benar-benar berjalan di repo ini**.
+Dokumen ini adalah **referensi otoritatif** integrasi OLT ZTE GPON ZXA10 (C300, C320, **dan C600 Titan**) di dalam **Radius OLT** (Laravel 12 + Vue 3/Inertia). Berisi spec SNMP, OID map, CLI command, encoding ifIndex composite, parser value, transport telnet, flow provisioning/reconfigure/reboot/profile, capability matrix, data model, route, dan halaman UI — **sesuai kode yang benar-benar berjalan di repo ini**.
 
-> **Catatan sumber.** Versi lama dokumen ini disalin dari project web lain yang berbasis Blade + kelas `ZteSnmpService`/`ZteCliSessionService`/`ZteCliProvisionService`. **Kelas-kelas itu tidak ada di repo ini.** Isi sekarang sudah dipetakan ulang ke arsitektur nyata KusumaVision NMS: SNMP read `OltSnmpClient` (+ poller Go `GoSnmpPoller`), CLI executor `ZteCliProvisioningExecutor`, script builder `ZteProvisioningScriptBuilder`, aksi ONU `ZteRemoteOnuService`, registrasi `Zte\OnuRegistrationService`, dan halaman **Vue/Inertia** (`resources/js/Pages/SmartOlt/*.vue`).
+> **Catatan sumber.** Versi lama dokumen ini disalin dari project web lain yang berbasis Blade + kelas `ZteSnmpService`/`ZteCliSessionService`/`ZteCliProvisionService`. **Kelas-kelas itu tidak ada di repo ini.** Isi sekarang sudah dipetakan ulang ke arsitektur nyata Radius OLT: SNMP read `OltSnmpClient` (+ poller Go `GoSnmpPoller`), CLI executor `ZteCliProvisioningExecutor`, script builder `ZteProvisioningScriptBuilder`, aksi ONU `ZteRemoteOnuService`, registrasi `Zte\OnuRegistrationService`, dan halaman **Vue/Inertia** (`resources/js/Pages/SmartOlt/*.vue`).
 
 Companion docs:
 - [SMARTOLT_CDATA_GUIDE.md](SMARTOLT_CDATA_GUIDE.md) — OLT non-ZTE C-Data EPON/GPON

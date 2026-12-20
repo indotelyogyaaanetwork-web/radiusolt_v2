@@ -12,7 +12,7 @@ import { usePage } from '@inertiajs/vue3';
  */
 const page = usePage();
 const logoUrl = computed(() => page.props.branding?.logo_url ?? null);
-const appName = computed(() => page.props.branding?.name ?? 'KusumaVision');
+const appName = computed(() => page.props.branding?.name ?? 'Radius OLT');
 </script>
 
 <template>

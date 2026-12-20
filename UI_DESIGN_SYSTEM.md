@@ -1,7 +1,7 @@
 # PEDOMAN KONSISTENSI UI & DESIGN SYSTEM
-**KusumaVision (BMKV) — Standar Antarmuka Pengguna**
+**Radius OLT (BMKV) — Standar Antarmuka Pengguna**
 
-Dokumen ini adalah aturan baku yang **WAJIB dipatuhi** oleh seluruh pengembang saat membuat atau memodifikasi komponen antarmuka pengguna (Vue 3, Inertia, Tailwind CSS) di lingkungan **KusumaVision**.
+Dokumen ini adalah aturan baku yang **WAJIB dipatuhi** oleh seluruh pengembang saat membuat atau memodifikasi komponen antarmuka pengguna (Vue 3, Inertia, Tailwind CSS) di lingkungan **Radius OLT**.
 
 ---
 

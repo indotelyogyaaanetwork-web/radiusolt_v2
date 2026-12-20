@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// KusumaVision NMS — snapshot tampilan halaman (Welcome hero+navbar, Login, Dashboard).
+// Radius OLT — snapshot tampilan halaman (Welcome hero+navbar, Login, Dashboard).
 // Pakai Playwright (Chromium headless) → PNG, lalu dikonversi ke .webp via `cwebp`.
 //
 // Jalankan:

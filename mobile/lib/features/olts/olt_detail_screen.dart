@@ -3,7 +3,7 @@ import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
 import 'package:go_router/go_router.dart';
-import 'package:kusumavision_nms/core/icons.dart';
+import 'package:radius_olt/core/icons.dart';
 
 import '../../core/api/api_exception.dart';
 import '../../core/format.dart';

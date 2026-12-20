@@ -1,6 +1,6 @@
-# KusumaVision NMS — Instalasi via Docker (appliance 1 PC)
+# Radius OLT — Instalasi via Docker (appliance 1 PC)
 
-Panduan memasang KusumaVision NMS **lengkap di satu PC** (Windows / Linux / macOS) memakai Docker —
+Panduan memasang Radius OLT **lengkap di satu PC** (Windows / Linux / macOS) memakai Docker —
 mirip cara NetNumen dipasang di satu mesin. Seluruh komponen (web, database, cache, poller SNMP,
 worker, scheduler, telnet proxy) berjalan sebagai container; **data tersimpan permanen** dan aman
 antar restart. Cocok dibagikan ke banyak lokasi.
@@ -101,11 +101,11 @@ Data hidup di **named volume** Docker (bukan di folder proyek), jadi aman walau 
 
 **Backup database:**
 ```bash
-docker compose exec -T db pg_dump -U kusumavision kusumavision_nms > backup.sql
+docker compose exec -T db pg_dump -U radiusolt radius_olt > backup.sql
 ```
 **Restore:**
 ```bash
-docker compose exec -T db psql -U kusumavision -d kusumavision_nms < backup.sql
+docker compose exec -T db psql -U radiusolt -d radius_olt < backup.sql
 ```
 
 ---
@@ -151,16 +151,16 @@ host, Cloudflare Tunnel): [HTTPS.md §6](HTTPS.md#6-skenario-d--docker-appliance
 **Opsi B — image prebuilt tanpa source (sembunyikan kode, cocok lisensi proprietary).**
 Di PC pembuat:
 ```bash
-docker build -t kusumavision/nms:latest .
-docker save kusumavision/nms:latest | gzip > kusumavision-nms-image.tar.gz
+docker build -t radius-olt/nms:latest .
+docker save radius-olt/nms:latest | gzip > radius-olt-image.tar.gz
 ```
-Kirim **`kusumavision-nms-image.tar.gz`** + `docker-compose.yml` + `.env.docker.example`. Di PC tujuan:
+Kirim **`radius-olt-image.tar.gz`** + `docker-compose.yml` + `.env.docker.example`. Di PC tujuan:
 ```bash
-docker load < kusumavision-nms-image.tar.gz
+docker load < radius-olt-image.tar.gz
 cp .env.docker.example .env      # edit password/admin
 docker compose up -d             # TANPA --build → pakai image yang sudah di-load
 ```
-(Compose memakai image `kusumavision/nms:latest` yang sudah ada; bagian `build:` diabaikan karena
+(Compose memakai image `radius-olt/nms:latest` yang sudah ada; bagian `build:` diabaikan karena
 image sudah tersedia dan tidak diminta rebuild.)
 
 ---

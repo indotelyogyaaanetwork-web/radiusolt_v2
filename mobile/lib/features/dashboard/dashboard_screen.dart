@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:kusumavision_nms/core/icons.dart';
+import 'package:radius_olt/core/icons.dart';
 
 import '../../core/format.dart';
 import '../../core/widgets/async_view.dart';
@@ -137,7 +137,7 @@ class _Greeting extends StatelessWidget {
               Text(salam,
                   style: const TextStyle(color: KvHeaderColors.fg3, fontSize: 12.5, fontWeight: FontWeight.w600)),
               const SizedBox(height: 2),
-              Text(name.isEmpty ? 'KusumaVision NMS' : name,
+              Text(name.isEmpty ? 'Radius OLT' : name,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: const TextStyle(

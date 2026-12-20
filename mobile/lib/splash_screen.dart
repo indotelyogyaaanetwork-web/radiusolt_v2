@@ -24,7 +24,7 @@ class SplashScreen extends StatelessWidget {
                     .fadeIn(duration: AppMotion.slow)
                     .scale(begin: const Offset(0.85, 0.85), curve: AppMotion.spring),
                 const SizedBox(height: 26),
-                Text('KusumaVision',
+                Text('Radius OLT',
                         style: Theme.of(context).textTheme.headlineMedium?.copyWith(
                               color: AppColors.text,
                               // Cahaya cyan hanya di tema gelap; di atas putih jadi noda.

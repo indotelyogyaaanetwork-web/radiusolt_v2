@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kusumavision_nms/app.dart';
-import 'package:kusumavision_nms/features/map/map_providers.dart';
-import 'package:kusumavision_nms/features/onus/onu_detail_screen.dart';
-import 'package:kusumavision_nms/router.dart';
+import 'package:radius_olt/app.dart';
+import 'package:radius_olt/features/map/map_providers.dart';
+import 'package:radius_olt/features/onus/onu_detail_screen.dart';
+import 'package:radius_olt/router.dart';
 
 import 'support/fake_app.dart';
 
@@ -39,7 +39,7 @@ void main() {
     addTearDown(t.view.reset);
 
     await pumpFakeApp(t, fixtures: fixtures);
-    final container = ProviderScope.containerOf(t.element(find.byType(KusumaVisionApp)));
+    final container = ProviderScope.containerOf(t.element(find.byType(Radius OLTApp)));
     container.read(routerProvider).go('/map');
     await settle(t);
     return container;

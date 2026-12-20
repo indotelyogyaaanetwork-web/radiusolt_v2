@@ -1,5 +1,5 @@
 @echo off
-REM KusumaVision NMS - perbarui ke versi kode terbaru (Windows).
+REM Radius OLT - perbarui ke versi kode terbaru (Windows).
 REM Untuk mode source (ada Dockerfile). Data tetap aman di volume.
 setlocal
 cd /d "%~dp0"

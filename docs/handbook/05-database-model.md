@@ -2,7 +2,7 @@
 
 [← Indeks](README.md) · [← 04 Instalasi & Deploy](04-instalasi-deploy.md) · [06 Routing →](06-routing.md)
 
-DB produksi: **PostgreSQL** (`kusumavision_nms`). Test: **SQLite in-memory**. Migrasi berada di
+DB produksi: **PostgreSQL** (`radius_olt`). Test: **SQLite in-memory**. Migrasi berada di
 `database/migrations/` dan **harus tetap kompatibel SQLite**.
 
 > Diperbarui 30 Sep 2026.

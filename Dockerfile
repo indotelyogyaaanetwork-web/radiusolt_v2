@@ -1,11 +1,11 @@
 # syntax=docker/dockerfile:1
 #
-# KusumaVision NMS — image "appliance" all-in-one.
+# Radius OLT — image "appliance" all-in-one.
 # Membungkus nginx + php-fpm + daemon (queue worker, scheduler, telnet proxy)
 # lewat supervisor. PostgreSQL & Redis dijalankan sebagai container terpisah
 # (lihat docker-compose.yml). Paritas fungsional dengan install.sh.
 #
-# Build:  docker build -t kusumavision/nms:latest .
+# Build:  docker build -t radius-olt/nms:latest .
 # Jalan:  docker compose up -d
 # ---------------------------------------------------------------------------
 
@@ -69,8 +69,8 @@ COPY --from=composer:2 /usr/bin/composer /usr/local/bin/composer
 
 # Konfig container.
 COPY docker/nginx.conf       /etc/nginx/conf.d/default.conf
-COPY docker/php.ini          /usr/local/etc/php/conf.d/zz-kusumavision.ini
-COPY docker/supervisord.conf /etc/supervisor/conf.d/kusumavision.conf
+COPY docker/php.ini          /usr/local/etc/php/conf.d/zz-radiusolt.ini
+COPY docker/supervisord.conf /etc/supervisor/conf.d/radiusolt.conf
 COPY docker/entrypoint.sh    /usr/local/bin/entrypoint.sh
 # Normalisasi CRLF->LF: bila file ini pernah diedit / di-zip ulang di Windows,
 # shebang & baris config bisa berakhiran \r sehingga container gagal start dengan
@@ -79,8 +79,8 @@ COPY docker/entrypoint.sh    /usr/local/bin/entrypoint.sh
 RUN sed -i 's/\r$//' \
         /usr/local/bin/entrypoint.sh \
         /etc/nginx/conf.d/default.conf \
-        /etc/supervisor/conf.d/kusumavision.conf \
-        /usr/local/etc/php/conf.d/zz-kusumavision.ini \
+        /etc/supervisor/conf.d/radiusolt.conf \
+        /usr/local/etc/php/conf.d/zz-radiusolt.ini \
  && chmod +x /usr/local/bin/entrypoint.sh
 
 WORKDIR /var/www/html

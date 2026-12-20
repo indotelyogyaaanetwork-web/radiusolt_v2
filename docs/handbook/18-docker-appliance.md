@@ -1,6 +1,6 @@
 # 18 — Docker Appliance
 
-Kemasan Docker membungkus **seluruh stack** KusumaVision NMS menjadi container sehingga bisa dipasang
+Kemasan Docker membungkus **seluruh stack** Radius OLT menjadi container sehingga bisa dipasang
 lengkap di satu PC (Windows/Linux/macOS) — mirip cara NetNumen dipasang — dan mudah dibagikan ke banyak
 lokasi. **Tidak ada perubahan kode aplikasi**; ini murni lapisan kemasan yang paritas fungsional dengan
 `install.sh` (lihat [04 — Instalasi & Deploy](04-instalasi-deploy.md)).
@@ -47,7 +47,7 @@ Panduan operator (langkah pasang, backup, distribusi): [`docs/DOCKER.md`](../DOC
 - **app all-in-one** dipilih (nginx+php-fpm+3 daemon dalam satu container via supervisor) agar hanya
   **satu port** yang di-publish — paling ramah sebagai "appliance". DB & Redis tetap container official
   terpisah supaya data & versinya bersih.
-- Daemon = **sama persis** dengan supervisor di `install.sh` (`kusumavision-worker`/`-scheduler`/
+- Daemon = **sama persis** dengan supervisor di `install.sh` (`radiusolt-worker`/`-scheduler`/
   `-telnet-proxy`). nginx mem-proxy `/telnet-ws` ke daemon telnet di container yang sama, jadi
   `TELNET_PROXY_WS_URL=/telnet-ws` bekerja identik.
 - **SNMP poller Go** — biner di-build di stage `golang` (CGO_ENABLED=0, statis) lalu di-COPY;
@@ -97,7 +97,7 @@ sekaligus upgrade.
 1. **Source** — bawa folder proyek, `docker compose up -d --build`. Compose punya `build:` context.
 2. **Image prebuilt** — `docker build` → `docker save | gzip` → kirim tar + `docker-compose.yml` +
    `.env.docker.example`. Di tujuan `docker load` lalu `docker compose up -d` (tanpa `--build`):
-   compose memakai image `kusumavision/nms:latest` yang sudah ada (bagian `build:` diabaikan karena
+   compose memakai image `radius-olt/nms:latest` yang sudah ada (bagian `build:` diabaikan karena
    image tersedia & rebuild tidak diminta). Praktis bila penerima tak perlu source-nya.
 
 ---

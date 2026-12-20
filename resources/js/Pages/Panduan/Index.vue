@@ -10,7 +10,7 @@ import {
 } from '@lucide/vue';
 
 const page = usePage();
-const appName = computed(() => page.props.branding?.name ?? 'KusumaVision NMS');
+const appName = computed(() => page.props.branding?.name ?? 'Radius OLT');
 
 /*
  * Preset warna aksen per-bagian. Kelas ditulis sebagai string literal penuh

@@ -355,8 +355,8 @@ const screenshots = [
         desc: 'Ringkasan jaringan FTTH real-time',
         src: `/img/dashboard1.webp${SHOT_V}`,
         ratio: '1920 / 1282',
-        url: 'app.kusumavision.net/dashboard',
-        alt: 'Dashboard KusumaVision NMS — ringkasan OLT, ONU, dan alarm',
+        url: 'app.radiusolt.net/dashboard',
+        alt: 'Dashboard Radius OLT — ringkasan OLT, ONU, dan alarm',
     },
     {
         key: 'olt',
@@ -365,7 +365,7 @@ const screenshots = [
         desc: 'Perangkat, line card & port GPON',
         src: `/img/oltinventory.webp${SHOT_V}`,
         ratio: '1920 / 911',
-        url: 'app.kusumavision.net/smartolt',
+        url: 'app.radiusolt.net/smartolt',
         alt: 'Inventaris OLT — daftar perangkat ZTE dan kapabilitasnya',
     },
     {
@@ -375,7 +375,7 @@ const screenshots = [
         desc: 'System info & visualisasi chassis live',
         src: `/img/detail.webp${SHOT_V}`,
         ratio: '1920 / 1699',
-        url: 'app.kusumavision.net/smartolt/2/detail',
+        url: 'app.radiusolt.net/smartolt/2/detail',
         alt: 'Detail OLT — system info dan visualisasi chassis per slot/port',
     },
     {
@@ -383,21 +383,21 @@ const screenshots = [
         icon: Gauge,
         src: `/img/portdetail.webp${SHOT_V}`,
         ratio: '1920 / 1130',
-        url: 'app.kusumavision.net/smartolt/1/port-detail',
+        url: 'app.radiusolt.net/smartolt/1/port-detail',
     },
     {
         key: 'portonus',
         icon: Wifi,
         src: `/img/portonus.webp${SHOT_V}`,
         ratio: '1920 / 911',
-        url: 'app.kusumavision.net/smartolt/1/ports/2/1/onus',
+        url: 'app.radiusolt.net/smartolt/1/ports/2/1/onus',
     },
     {
         key: 'map',
         icon: MapPin,
         src: `/img/map.webp${SHOT_V}`,
         ratio: '1920 / 913',
-        url: 'app.kusumavision.net/map',
+        url: 'app.radiusolt.net/map',
     },
     {
         key: 'unconfigured',
@@ -406,7 +406,7 @@ const screenshots = [
         desc: 'Temukan & provisioning ONU baru',
         src: `/img/unconfigured.webp${SHOT_V}`,
         ratio: '1920 / 911',
-        url: 'app.kusumavision.net/smartolt/unconfigured',
+        url: 'app.radiusolt.net/smartolt/unconfigured',
         alt: 'Daftar ONU belum terkonfigurasi siap di-provisioning',
     },
     {
@@ -414,14 +414,14 @@ const screenshots = [
         icon: BellRing,
         src: `/img/alarms.webp${SHOT_V}`,
         ratio: '1920 / 911',
-        url: 'app.kusumavision.net/alarms',
+        url: 'app.radiusolt.net/alarms',
     },
     {
         key: 'reports',
         icon: FileBarChart,
         src: `/img/reports.webp${SHOT_V}`,
         ratio: '1920 / 911',
-        url: 'app.kusumavision.net/reports',
+        url: 'app.radiusolt.net/reports',
     },
     {
         key: 'login',
@@ -430,8 +430,8 @@ const screenshots = [
         desc: 'Akses aman untuk operator NOC',
         src: `/img/login.webp${SHOT_V}`,
         ratio: '1920 / 911',
-        url: 'app.kusumavision.net/login',
-        alt: 'Halaman login KusumaVision NMS',
+        url: 'app.radiusolt.net/login',
+        alt: 'Halaman login Radius OLT',
     },
 ];
 
@@ -630,7 +630,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-    <Head title="KusumaVision NMS — ZTE OLT Management & Provisioning Platform" />
+    <Head title="Radius OLT — ZTE OLT Management & Provisioning Platform" />
 
     <div class="min-h-screen bg-canvas-3 text-slate-100">
         <!-- ===== Top nav ===== -->
@@ -644,7 +644,7 @@ onBeforeUnmount(() => {
                 <Link href="/" class="flex items-center gap-2.5">
                     <ApplicationLogo class="h-9 w-auto" />
                     <div class="leading-tight">
-                        <div class="text-[15px] font-bold text-white">KusumaVision</div>
+                        <div class="text-[15px] font-bold text-white">Radius OLT</div>
                         <div class="text-[11px] text-slate-500">NMS v2 &middot; GPON Management</div>
                     </div>
                 </Link>
@@ -807,11 +807,11 @@ onBeforeUnmount(() => {
                                     <span class="h-3 w-3 rounded-full bg-red-500/70" />
                                     <span class="h-3 w-3 rounded-full bg-amber-500/70" />
                                     <span class="h-3 w-3 rounded-full bg-emerald-500/70" />
-                                    <span class="ml-3 flex-1 truncate rounded-md bg-slate-900/60 px-3 py-1 text-xs text-slate-500">app.kusumavision.net/dashboard</span>
+                                    <span class="ml-3 flex-1 truncate rounded-md bg-slate-900/60 px-3 py-1 text-xs text-slate-500">app.radiusolt.net/dashboard</span>
                                 </div>
                                 <img
                                     src="/img/dashboard1.webp?v=20260928"
-                                    alt="KusumaVision NMS Dashboard"
+                                    alt="Radius OLT Dashboard"
                                     class="block w-full"
                                     loading="eager"
                                 />
@@ -1223,7 +1223,7 @@ onBeforeUnmount(() => {
                         <div class="flex items-center gap-2.5">
                             <ApplicationLogo class="h-8 w-auto" />
                             <div class="leading-tight">
-                                <div class="text-sm font-bold text-white">KusumaVision NMS</div>
+                                <div class="text-sm font-bold text-white">Radius OLT</div>
                                 <div class="text-[10px] text-slate-500">PT Berkah Media Kusuma Vision</div>
                             </div>
                         </div>
@@ -1259,7 +1259,7 @@ onBeforeUnmount(() => {
                             </li>
                             <li class="flex items-start gap-2">
                                 <Mail class="mt-0.5 h-4 w-4 flex-shrink-0 text-cyan-400" />
-                                <a href="mailto:misbakhulmunir@kusumavision.net" class="hover:text-cyan-400">misbakhulmunir@kusumavision.net</a>
+                                <a href="mailto:misbakhulmunir@radiusolt.net" class="hover:text-cyan-400">misbakhulmunir@radiusolt.net</a>
                             </li>
                             <li class="flex items-start gap-2">
                                 <Send class="mt-0.5 h-4 w-4 flex-shrink-0 text-cyan-400" />
@@ -1268,7 +1268,7 @@ onBeforeUnmount(() => {
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     class="hover:text-cyan-400"
-                                >Grup Telegram · KusumaVisionNMS-Share</a>
+                                >Grup Telegram · RadiusOLT-Share</a>
                             </li>
                             <li class="flex items-start gap-2">
                                 <svg
@@ -1282,11 +1282,11 @@ onBeforeUnmount(() => {
                                     />
                                 </svg>
                                 <a
-                                    href="https://github.com/Masamune21-dev/KusumaVisionNMS"
+                                    href="https://github.com/indotelyogyaaanetwork-web/radiusolt_v2"
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     class="hover:text-cyan-400"
-                                >Masamune21-dev/KusumaVisionNMS</a>
+                                >indotelyogyaaanetwork-web/radiusolt_v2</a>
                             </li>
                         </ul>
                     </div>

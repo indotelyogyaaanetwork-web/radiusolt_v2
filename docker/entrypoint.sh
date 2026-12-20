@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# entrypoint.sh — first-run & boot container app KusumaVision NMS.
+# entrypoint.sh — first-run & boot container app Radius OLT.
 # Idempotent: aman dijalankan ulang tiap restart / upgrade.
 #
 #   1. Siapkan skeleton storage (volume mulai kosong) + izin.
@@ -53,7 +53,7 @@ chmod -R ug+rwX storage bootstrap/cache
 # ---------------------------------------------------------------------------
 DB_HOST="${DB_HOST:-db}"
 DB_PORT="${DB_PORT:-5432}"
-DB_USERNAME="${DB_USERNAME:-kusumavision}"
+DB_USERNAME="${DB_USERNAME:-radiusolt}"
 log "Menunggu PostgreSQL di ${DB_HOST}:${DB_PORT}"
 for i in $(seq 1 60); do
   if pg_isready -h "$DB_HOST" -p "$DB_PORT" -U "$DB_USERNAME" >/dev/null 2>&1; then

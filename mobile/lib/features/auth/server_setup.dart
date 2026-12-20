@@ -99,7 +99,7 @@ class _ServerSetupState extends State<ServerSetup> {
           changeServerProvider.overrideWithValue(_fixed ? null : _edit),
           initialThemeModeProvider.overrideWithValue(widget.initialThemeMode),
         ],
-        child: const KusumaVisionApp(),
+        child: const Radius OLTApp(),
       );
     }
 

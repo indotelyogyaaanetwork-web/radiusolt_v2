@@ -191,7 +191,7 @@ OLT ke internet.
 ### Komponen
 - **Daemon**: `php artisan telnet:proxy` (`TelnetProxyCommand` → `TelnetProxyServer`).
   Bind default `127.0.0.1:6002` (`config/telnet.php`). Di prod dijalankan supervisor
-  (`kusumavision-telnet-proxy`) dan diekspos nginx sebagai `wss://domain/telnet-ws`.
+  (`radiusolt-telnet-proxy`) dan diekspos nginx sebagai `wss://domain/telnet-ws`.
 - **Tiket**: `TelnetSessionController@token` (route `smartolt.telnet.token`) menerbitkan tiket
   terenkripsi (`TelnetTicket::issue(userId, oltId)`), TTL pendek (`telnet.ticket_ttl`, default
   **30 dtk**), URL-safe, **sekali pakai**. Mengembalikan `{ token, ws_url, expires_in }` dan mencatat
@@ -236,7 +236,7 @@ TELNET_PROXY_CONNECT_TIMEOUT=10
 ```
 
 ### Catatan operasional
-- Daemon **long-lived** → setelah ubah kode proxy: `supervisorctl restart kusumavision-telnet-proxy`.
+- Daemon **long-lived** → setelah ubah kode proxy: `supervisorctl restart radiusolt-telnet-proxy`.
 - OLT harus `cli_transport=telnet` + `cli_username`/`cli_password` terisi, kalau tidak token
   endpoint balas 422 dan proxy balas 403.
 - Tiket habis dalam ~30 detik dan hanya berlaku untuk **satu** koneksi WS; setelah terhubung sesi

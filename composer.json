@@ -1,8 +1,8 @@
 {
     "$schema": "https://getcomposer.org/schema.json",
-    "name": "bmkv/kusumavision-nms",
+    "name": "bmkv/radius-olt",
     "type": "project",
-    "description": "KusumaVision NMS — FTTH/GPON Network Management System for ZTE OLTs (PT Berkah Media Kusuma Vision).",
+    "description": "Radius OLT — FTTH/GPON Network Management System for ZTE OLTs (PT Berkah Media Kusuma Vision).",
     "keywords": ["nms", "ftth", "gpon", "zte", "olt", "laravel"],
     "license": "MIT",
     "require": {

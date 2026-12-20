@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Build APK release aplikasi Android KusumaVision NMS (mobile/).
+# Build APK release aplikasi Android Radius OLT (mobile/).
 #
 # APK umum: bash bin/build-apk.sh
 # APK khusus: API_BASE_URL=https://nms.domain-anda.com/api/v1 bash bin/build-apk.sh
@@ -51,7 +51,7 @@ echo "==> APK arm32: $ARM32 ($(du -h "$ARM32" | cut -f1))"
 # arm64 = download utama (mencakup hampir semua HP modern); arm32 = fallback HP lama.
 DEST="$ROOT/public/downloads"
 mkdir -p "$DEST"
-cp "$ARM64" "$DEST/kusumavision-nms.apk"
-cp "$ARM32" "$DEST/kusumavision-nms-arm32.apk"
-echo "==> Disalin: $DEST/kusumavision-nms.apk (arm64, /downloads/kusumavision-nms.apk)"
-echo "==>         $DEST/kusumavision-nms-arm32.apk (fallback HP 32-bit lama)"
+cp "$ARM64" "$DEST/radius-olt.apk"
+cp "$ARM32" "$DEST/radius-olt-arm32.apk"
+echo "==> Disalin: $DEST/radius-olt.apk (arm64, /downloads/radius-olt.apk)"
+echo "==>         $DEST/radius-olt-arm32.apk (fallback HP 32-bit lama)"

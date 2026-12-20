@@ -10,7 +10,7 @@ return new class extends Migration
     {
         Schema::create('general_settings', function (Blueprint $table) {
             $table->id();
-            $table->string('app_name')->default('KusumaVision');
+            $table->string('app_name')->default('Radius OLT');
             $table->string('app_version')->default('2.0.0');
             $table->string('logo_path')->nullable();
             $table->timestamps();

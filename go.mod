@@ -1,4 +1,4 @@
-module kusumavision-nms
+module radius-olt
 
 go 1.18
 

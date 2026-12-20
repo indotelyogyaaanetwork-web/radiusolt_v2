@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:kusumavision_nms/core/icons.dart';
+import 'package:radius_olt/core/icons.dart';
 import 'package:shimmer/shimmer.dart';
 
 import '../../theme/app_theme.dart';

@@ -1,6 +1,6 @@
 # Audit Keamanan & Checklist Hardening — Juli 2026
 
-Target: instance produksi KusumaVision NMS milik pengembang.
+Target: instance produksi Radius OLT milik pengembang.
 Lingkup: review kode attack-surface + patch dependency + hardening infra.
 Referensi terkait: [`LOCAL_PRODUCTION_HARDENING.md`](LOCAL_PRODUCTION_HARDENING.md),
 [handbook 11 — Keamanan/RBAC/Audit](handbook/11-keamanan-rbac-audit.md).
@@ -85,7 +85,7 @@ dipasang ke `smartolt.test|refresh`, `cdata-olt.test|refresh`, `hioso-olt.test|r
 
 ## 3. Checklist deploy perubahan ini (di server produksi)
 ```bash
-cd /var/www/KusumaVisionNMS
+cd /var/www/RadiusOLT
 git pull
 composer install --no-dev --optimize-autoloader   # ambil composer.lock baru (patch CVE)
 php artisan config:cache
@@ -102,7 +102,7 @@ php artisan queue:restart                           # worker pakai builder → w
       `curl -sI https://nms.example.com | grep -iE "strict-transport|x-frame|x-content|referrer"`
 - [ ] **Audit berkala** (mis. bulanan / sebelum rilis): `composer audit` + `npm audit`.
 - [ ] Pastikan `.env` tetap `640 root:www-data` (kalau `root:root`, config clear → jatuh ke sqlite → 500).
-- [ ] Backup DB `kusumavision_nms` terjadwal (di luar server).
+- [ ] Backup DB `radius_olt` terjadwal (di luar server).
 - [ ] Tinjau token Sanctum lama yang tak terpakai (`personal_access_tokens`) secara berkala.
 - [ ] **Rotasi password admin** bila pernah dibuat dengan contoh lama `P@ssw0rd123` (lihat §1.5).
 - [ ] **SNMP community OLT:** docs menyebut OLT live memakai community `public`. Bila itu

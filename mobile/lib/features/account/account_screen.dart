@@ -3,7 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:kusumavision_nms/core/icons.dart';
+import 'package:radius_olt/core/icons.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 
 import '../../core/api/api_exception.dart';
@@ -176,9 +176,9 @@ class _AccountScreenState extends ConsumerState<AccountScreen> {
                         final p = snap.data;
                         return Column(
                           children: [
-                            _kv('Aplikasi', p?.appName ?? 'KusumaVision NMS'),
+                            _kv('Aplikasi', p?.appName ?? 'Radius OLT'),
                             _kv('Versi', p == null ? '…' : '${p.version} (build ${p.buildNumber})', mono: true),
-                            _kv('Package', p?.packageName ?? 'net.kusumavision.nms', mono: true, copyable: true),
+                            _kv('Package', p?.packageName ?? 'net.radiusolt.olt', mono: true, copyable: true),
                             _kv('Server API', ref.watch(serverApiUrlProvider), mono: true, copyable: true),
                           ],
                         );

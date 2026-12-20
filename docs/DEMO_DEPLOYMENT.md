@@ -27,8 +27,8 @@ dilakukan lewat flag `is_demo` + global scope, bukan database terpisah.
 
 | Email | Password | Role |
 |---|---|---|
-| `demo@kusumavision.test` | lihat di bawah | demo (read-only, lihat data demo) |
-| `admin@kusumavision.test` | lihat di bawah | admin |
+| `demo@radiusolt.test` | lihat di bawah | demo (read-only, lihat data demo) |
+| `admin@radiusolt.test` | lihat di bawah | admin |
 
 Password kedua akun **dibuat acak** saat seeder dijalankan dan ditampilkan sekali di keluaran
 perintah — dulu keduanya `password`, yang langsung bisa ditebak begitu demo dibuka ke internet.
@@ -70,7 +70,7 @@ App\Models\SnmpOlt::withoutGlobalScopes()->where('is_demo',true)->delete();
 
 ## Verifikasi
 
-- Login `demo@kusumavision.test` → banner "Mode Demo", hanya OLT demo yang tampil, tombol aksi hilang.
+- Login `demo@radiusolt.test` → banner "Mode Demo", hanya OLT demo yang tampil, tombol aksi hilang.
 - Login admin/operator → hanya OLT nyata yang tampil (data demo tidak mengganggu).
 - Dashboard & Report (CSV/PDF) untuk demo terisi data contoh.
 - Aksi tulis sebagai demo → ditolak 403 oleh `BlockDemoWrites`.

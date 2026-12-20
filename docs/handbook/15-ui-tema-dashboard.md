@@ -2,7 +2,7 @@
 
 [← Indeks](README.md) · [← 14 Panduan Menambah Fitur](14-panduan-tambah-fitur.md) · [12 Frontend →](12-frontend.md)
 
-Panduan **tampilan (look & feel)** KusumaVision NMS: design token, kelas utilitas `kv-*`, anatomi
+Panduan **tampilan (look & feel)** Radius OLT: design token, kelas utilitas `kv-*`, anatomi
 shell, dan **aturan wajib** saat membuat halaman/komponen baru agar konsisten dengan tema.
 
 > Dokumen ini fokus ke **konvensi visual**. Untuk mekanisme Inertia/Vite/props lihat

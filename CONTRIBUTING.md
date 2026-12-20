@@ -1,12 +1,12 @@
 # Berkontribusi
 
-Terima kasih sudah tertarik membantu KusumaVision NMS. Repo ini adalah NMS GPON/FTTH untuk OLT
+Terima kasih sudah tertarik membantu Radius OLT. Repo ini adalah NMS GPON/FTTH untuk OLT
 ZTE, C-Data, HiOSO, dan HSGQ (Laravel 12 + Vue 3/Inertia). Panduan singkat ini menjaga kualitas
 dan keamanan karena banyak orang menjalankan perangkat lunak ini di jaringan produksi mereka.
 
 ## Sebelum mulai
 
-- Cari dulu di [issue](https://github.com/Masamune21-dev/KusumaVisionNMS/issues) dan pull request
+- Cari dulu di [issue](https://github.com/indotelyogyaaanetwork-web/radiusolt_v2/issues) dan pull request
   yang ada — mungkin sudah dilaporkan atau sedang dikerjakan.
 - Untuk perubahan besar (fitur baru, perubahan skema database, perubahan perilaku polling),
   buka issue dulu agar arahnya disepakati sebelum menulis banyak kode.

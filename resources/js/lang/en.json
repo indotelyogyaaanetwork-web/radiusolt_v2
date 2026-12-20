@@ -120,7 +120,7 @@
     },
     "auth": {
         "login": {
-            "head_title": "Sign In — KusumaVision NMS",
+            "head_title": "Sign In — Radius OLT",
             "welcome_title": "Welcome Back",
             "welcome_subtitle": "Sign in to access the NMS Dashboard.",
             "email": "Email",
@@ -1941,7 +1941,7 @@
         "title": "User Management",
         "add": "Add User",
         "list_title": "User List",
-        "list_sub": "Manage KusumaVision NMS user accounts.",
+        "list_sub": "Manage Radius OLT user accounts.",
         "empty_title": "No users yet",
         "empty_sub": "Add the first user to get started.",
         "you": "(You)",
@@ -2089,7 +2089,7 @@
         "upload_logo": "Upload Logo",
         "logo_hint": "PNG, JPG, or WEBP. Max 1 MB. Leave empty to use the default logo.",
         "app_name": "App Name",
-        "app_name_placeholder": "e.g. KusumaVision",
+        "app_name_placeholder": "e.g. Radius OLT",
         "app_version": "App Version",
         "app_version_placeholder": "e.g. 2.0.0",
         "app_version_hint": "Shown on the system panel in the sidebar.",
@@ -2099,7 +2099,7 @@
         "description": "Description",
         "stack": "Technology Stack",
         "android_title": "Android App",
-        "android_sub": "Download & install the KusumaVision NMS mobile app.",
+        "android_sub": "Download & install the Radius OLT mobile app.",
         "apk_updated": "updated {date}",
         "download_apk": "Download APK",
         "apk_missing": "APK not available yet",
@@ -2329,7 +2329,7 @@
         "link_about": "About",
         "link_blog": "Blog",
         "link_careers": "Careers",
-        "footer_made": "© 2026 KusumaVision NMS · Built by Masamune"
+        "footer_made": "© 2026 Radius OLT · Built by Masamune"
     },
     "onu": {
         "ldc_normal": "Normal",

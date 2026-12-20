@@ -1,6 +1,6 @@
 <div align="center">
 
-# KusumaVision NMS
+# Radius OLT
 
 ![Status](https://img.shields.io/badge/Status-Stable-brightgreen)
 ![Version](https://img.shields.io/badge/Version-2.1.0-blue)
@@ -11,7 +11,7 @@
 ![Flutter](https://img.shields.io/badge/Android-Flutter-02569B?logo=flutter&logoColor=white)
 ![License](https://img.shields.io/badge/License-MIT-yellow)
 
-[![Star on GitHub](https://img.shields.io/github/stars/Masamune21-dev/KusumaVisionNMS?style=social)](https://github.com/Masamune21-dev/KusumaVisionNMS)
+[![Star on GitHub](https://img.shields.io/github/stars/indotelyogyaaanetwork-web/radiusolt_v2?style=social)](https://github.com/indotelyogyaaanetwork-web/radiusolt_v2)
 
 **Unified FTTH Network Management Platform** — PT Berkah Media Kusuma Vision (BMKV).
 
@@ -25,9 +25,9 @@ A web-based FTTH network management platform for operating **ZTE C300/C320/C600*
 
 ## Screenshots
 
-![KusumaVision NMS landing page](public/img/welcome.webp)
+![Radius OLT landing page](public/img/welcome.webp)
 
-![KusumaVision NMS dashboard](public/img/dashboard.webp)
+![Radius OLT dashboard](public/img/dashboard.webp)
 
 | ONU Monitoring (across OLTs) | ONU Map (customer distribution) |
 |---|---|
@@ -67,7 +67,7 @@ A web-based FTTH network management platform for operating **ZTE C300/C320/C600*
 > remote code execution on every PHP version since 5.4. Fixed on 21 Oct 2026 in PHP **8.3.36** (also 8.2.35 / 8.4.27 /
 > 8.5.12). `git pull` alone does **not** update PHP — check with `php -v` (Docker: `docker compose exec app php -v`):
 > - **Ubuntu server (`install.sh`)**: `sudo apt update && sudo apt upgrade`, then `sudo systemctl restart php8.3-fpm`
->   and `sudo supervisorctl restart kusumavision-worker kusumavision-scheduler kusumavision-telnet-proxy`.
+>   and `sudo supervisorctl restart radiusolt-worker radiusolt-scheduler radiusolt-telnet-proxy`.
 > - **Docker**: `docker compose build --pull && docker compose up -d` (`update.bat` now does this).
 >
 > Details and a PHP-only upgrade command: [`docs/INSTALL.md` §9](docs/INSTALL.md#catatan-keamanan-oktober-2026-php2shell) (Indonesian).
@@ -79,7 +79,7 @@ A web-based FTTH network management platform for operating **ZTE C300/C320/C600*
 > VLAN, office network) in `NMS_OLT_BLOCKED_CIDRS`, and give partner-owned OLTs their own path via
 > `NMS_OLT_PARTNER_CIDRS` — left empty (default), partners can no longer add their own OLT through the form;
 > head-office staff creates those OLTs and assigns them. Afterwards run `php artisan config:cache` and restart
-> `kusumavision-worker` + `kusumavision-telnet-proxy`.
+> `radiusolt-worker` + `radiusolt-telnet-proxy`.
 > Details: [`docs/LOCAL_PRODUCTION_HARDENING.md` §OLT Target Addresses](docs/LOCAL_PRODUCTION_HARDENING.md#olt-target-addresses).
 
 ---
@@ -106,9 +106,9 @@ On Windows, just double-click **`start.bat`**. Full guide: [`docs/DOCKER.md`](do
 
 ```bash
 cd /var/www
-sudo mkdir -p KusumaVisionNMS && sudo chown "$USER:$USER" KusumaVisionNMS
-git clone https://github.com/Masamune21-dev/KusumaVisionNMS.git KusumaVisionNMS
-cd KusumaVisionNMS
+sudo mkdir -p RadiusOLT && sudo chown "$USER:$USER" RadiusOLT
+git clone https://github.com/indotelyogyaaanetwork-web/radiusolt_v2.git RadiusOLT
+cd RadiusOLT
 
 sudo bash install.sh             # interactive (asks for language, APP_URL, DB, admin account)
 sudo bash install.sh --lang en   # skip the language prompt: installer and app in English
@@ -126,7 +126,7 @@ The script is idempotent and safe to re-run. Verify with `bash scripts/check-req
 
 > 📖 Minimum specs, step-by-step manual installation, and troubleshooting: **[`docs/INSTALL.md`](docs/INSTALL.md)**.
 > 🔒 Serving it over **HTTPS** (certbot, Cloudflare, Cloudflare Tunnel, Docker): **[`docs/HTTPS.md`](docs/HTTPS.md)** (Indonesian).
-> **Android app (APK)**: enter your NMS server address in the app on first launch ([`docs/BUILD_APK.md`](docs/BUILD_APK.md)). Once an admin places the build on the server, users can download it from `https://<host>/downloads/kusumavision-nms.apk` (also linked from **Settings → General**).
+> **Android app (APK)**: enter your NMS server address in the app on first launch ([`docs/BUILD_APK.md`](docs/BUILD_APK.md)). Once an admin places the build on the server, users can download it from `https://<host>/downloads/radius-olt.apk` (also linked from **Settings → General**).
 
 ### Upgrading
 
@@ -159,7 +159,7 @@ optimize, restart workers). **Behind Cloudflare "Flexible" or a load balancer on
 
 Questions, bug reports, or just want to talk shop? Join the community Telegram group:
 
-> 💬 **[Telegram group — KusumaVisionNMS-Share](https://t.me/+RMTs-9c028g0MDdl)**
+> 💬 **[Telegram group — RadiusOLT-Share](https://t.me/+RMTs-9c028g0MDdl)**
 
 Running an OLT that isn't fully supported yet (a different firmware variant, for example)? Reports containing **raw output from real hardware** (snmpwalk or CLI, with sensitive parts redacted) are genuinely valuable. Our rule: an OID or CLI command only enters the codebase after it has been verified on real equipment. Send it via the Telegram group or GitHub Issues.
 
@@ -167,9 +167,9 @@ Running an OLT that isn't fully supported yet (a different firmware variant, for
 
 ## ⭐ Support This Project
 
-This project is developed and tested directly against a production FTTH network. If KusumaVision NMS is useful for your ISP or network:
+This project is developed and tested directly against a production FTTH network. If Radius OLT is useful for your ISP or network:
 
-- **Give it a star ⭐** on [GitHub](https://github.com/Masamune21-dev/KusumaVisionNMS) — it helps other people find it.
+- **Give it a star ⭐** on [GitHub](https://github.com/indotelyogyaaanetwork-web/radiusolt_v2) — it helps other people find it.
 - Share it with other ISP operators looking for a SmartOLT/NetNumen alternative.
 - Report bugs or your hardware test results in the Telegram group or Issues.
 

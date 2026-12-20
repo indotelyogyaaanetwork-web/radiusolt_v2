@@ -488,7 +488,7 @@ const copyText = async (text, key) => {
                                     <Smartphone class="mt-0.5 h-5 w-5 flex-shrink-0 text-slate-400" />
                                     <div class="min-w-0">
                                         <p class="text-sm font-medium text-white">
-                                            KusumaVision NMS
+                                            Radius OLT
                                             <span v-if="mobileApk.version" class="text-slate-400">v{{ mobileApk.version }}</span>
                                         </p>
                                         <p class="text-xs text-slate-500">

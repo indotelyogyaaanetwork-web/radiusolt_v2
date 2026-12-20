@@ -7,14 +7,14 @@ import 'router.dart';
 import 'theme/app_theme.dart';
 import 'theme/theme_controller.dart';
 
-class KusumaVisionApp extends ConsumerStatefulWidget {
-  const KusumaVisionApp({super.key});
+class Radius OLTApp extends ConsumerStatefulWidget {
+  const Radius OLTApp({super.key});
 
   @override
-  ConsumerState<KusumaVisionApp> createState() => _KusumaVisionAppState();
+  ConsumerState<Radius OLTApp> createState() => _Radius OLTAppState();
 }
 
-class _KusumaVisionAppState extends ConsumerState<KusumaVisionApp> with WidgetsBindingObserver {
+class _Radius OLTAppState extends ConsumerState<Radius OLTApp> with WidgetsBindingObserver {
   static final _light = AppTheme.light();
   static final _dark = AppTheme.dark();
 
@@ -75,7 +75,7 @@ class _KusumaVisionAppState extends ConsumerState<KusumaVisionApp> with WidgetsB
     });
 
     return MaterialApp.router(
-      title: 'KusumaVision NMS',
+      title: 'Radius OLT',
       debugShowCheckedModeBanner: false,
       theme: _light,
       darkTheme: _dark,

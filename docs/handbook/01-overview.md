@@ -4,7 +4,7 @@
 
 ## Apa ini?
 
-**KusumaVision NMS** adalah Network Management System untuk jaringan FTTH/GPON. Fungsinya
+**Radius OLT** adalah Network Management System untuk jaringan FTTH/GPON. Fungsinya
 menggantikan SmartOLT / ZTE NetNumen untuk ISP Indonesia: mengelola inventory OLT (ZTE GPON
 C300/C320/C600, C-Data EPON/GPON, HiOSO EPON), memantau port PON & ONU, melakukan provisioning
 ONU (ZTE), mengelola profil layanan, memunculkan alarm, mengirim notifikasi (Telegram + push
@@ -23,7 +23,7 @@ Lisensi open-source MIT (lihat `LICENSE`). Autentikasi memakai login lokal **Lar
 | Frontend | **Vue 3** + **Inertia.js 2** + **Tailwind CSS 3** (SPA-like, server-routed), dua tema (gelap/terang/ikut sistem) |
 | i18n | **vue-i18n 11** (`resources/js/lang/{id,en}.json`) + `__()` Laravel (`lang/{id,en}/*.php`) |
 | Build FE | **Vite 7**, `@vitejs/plugin-vue`, `laravel-vite-plugin`; test komponen **Vitest** (`tests/js`) |
-| DB (app) | **PostgreSQL** (`kusumavision_nms`) |
+| DB (app) | **PostgreSQL** (`radius_olt`) |
 | DB (test) | **SQLite in-memory** (lihat `phpunit.xml`) |
 | Cache / session / queue | **Redis** (predis/phpredis) |
 | Queue | Redis; worker supervisor `queue:work` (paket **Laravel Horizon** terpasang, tidak dipakai sebagai worker produksi) |
@@ -79,7 +79,7 @@ Lisensi open-source MIT (lihat `LICENSE`). Autentikasi memakai login lokal **Lar
 
 ## Scope nyata vs PRD (PENTING)
 
-PRD (`docs/KusumaVision_NMS_PRD.md`) menggambarkan visi luas. **Yang dibangun lebih sempit.**
+PRD (`docs/Radius_OLT_PRD.md`) menggambarkan visi luas. **Yang dibangun lebih sempit.**
 Jangan asumsikan fitur PRD ada di kode:
 
 | Topik | Realita kode |

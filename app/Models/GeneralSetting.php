@@ -10,7 +10,7 @@ class GeneralSetting extends Model
 {
     use Auditable;
 
-    public const DEFAULT_NAME = 'KusumaVision';
+    public const DEFAULT_NAME = 'Radius OLT';
 
     public const DEFAULT_VERSION = '2.1.0';
 

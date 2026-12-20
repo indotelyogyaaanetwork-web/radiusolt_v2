@@ -71,7 +71,7 @@ tayang:
   diterapkan sekaligus — mengedit satu per satu di checkout produksi bisa menghasilkan HTTP 500 di
   jeda antar-edit.
 - Daemon long-lived: `php artisan queue:restart` (worker: `PollOltJob` & job lain), restart
-  `kusumavision-telnet-proxy` saat 0 sesi aktif. Ubah `.env`/config → `php artisan config:cache`.
+  `radiusolt-telnet-proxy` saat 0 sesi aktif. Ubah `.env`/config → `php artisan config:cache`.
 
 ### E. Capability vendor & verifikasi live
 - Fitur yang bergantung pada vendor/model **wajib** punya flag di `SmartOltSupport::capabilities()`

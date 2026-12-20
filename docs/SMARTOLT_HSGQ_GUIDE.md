@@ -1,4 +1,4 @@
-# Panduan OLT HSGQ (EPON & GPON) — KusumaVision NMS
+# Panduan OLT HSGQ (EPON & GPON) — Radius OLT
 
 > **Status: EKSPERIMENTAL (Okt 2026), BELUM TERVERIFIKASI DI PERANGKAT.** Driver ini disusun dari dokumentasi
 > komunitas tanpa OLT uji dan sengaja disediakan langsung di aplikasi agar pemilik OLT HSGQ bisa mencoba dan melapor

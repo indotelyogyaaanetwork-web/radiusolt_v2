@@ -1,5 +1,5 @@
-name: kusumavision_nms
-description: "KusumaVision NMS — aplikasi Android pendamping untuk monitoring & provisioning OLT/ONU FTTH GPON."
+name: radius_olt
+description: "Radius OLT — aplikasi Android pendamping untuk monitoring & provisioning OLT/ONU FTTH GPON."
 publish_to: 'none'
 
 # versionName+versionCode APK. Bump saat rilis.
@@ -73,7 +73,7 @@ dev_dependencies:
   flutter_lints: ^6.0.0
   flutter_launcher_icons: ^0.14.3
 
-# Ikon launcher Android — logomark «K» daun KusumaVision dengan simpul jaringan
+# Ikon launcher Android — logomark «K» daun Radius OLT dengan simpul jaringan
 # (lib/core/widgets/nms_logo.dart), putih di atas gradien cyan. Ikon lama (logo
 # bawaan Laravel) diganti 25 Sep 2026.
 # Semua PNG di assets/icon/ + ic_notification dirender dari painter itu:

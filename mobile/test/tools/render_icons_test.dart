@@ -4,7 +4,7 @@ import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kusumavision_nms/core/widgets/nms_logo.dart';
+import 'package:radius_olt/core/widgets/nms_logo.dart';
 
 /// Merender ikon launcher & ikon notifikasi dari painter logo yang sama dengan
 /// aplikasi:

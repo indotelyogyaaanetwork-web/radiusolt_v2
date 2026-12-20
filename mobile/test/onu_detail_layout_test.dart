@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kusumavision_nms/core/onu_status.dart';
-import 'package:kusumavision_nms/features/onus/onu_detail_parts.dart';
-import 'package:kusumavision_nms/models/onu.dart';
-import 'package:kusumavision_nms/theme/app_theme.dart';
+import 'package:radius_olt/core/onu_status.dart';
+import 'package:radius_olt/features/onus/onu_detail_parts.dart';
+import 'package:radius_olt/models/onu.dart';
+import 'package:radius_olt/theme/app_theme.dart';
 
 /// Hero detail ONU dulu tampak "kadang di tengah, kadang rata kiri": isinya di
 /// dalam Stack longgar sehingga kolom menyusut selebar nama. Nama pendek = semua

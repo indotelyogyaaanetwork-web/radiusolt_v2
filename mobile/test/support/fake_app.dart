@@ -7,11 +7,11 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kusumavision_nms/app.dart';
-import 'package:kusumavision_nms/core/providers.dart';
-import 'package:kusumavision_nms/features/auth/auth_controller.dart';
-import 'package:kusumavision_nms/models/user.dart';
-import 'package:kusumavision_nms/theme/theme_controller.dart';
+import 'package:radius_olt/app.dart';
+import 'package:radius_olt/core/providers.dart';
+import 'package:radius_olt/features/auth/auth_controller.dart';
+import 'package:radius_olt/models/user.dart';
+import 'package:radius_olt/theme/theme_controller.dart';
 
 /// Adapter Dio yang menjawab dari [fixtures] (path → body JSON); path lain `{data: []}`.
 class FakeApiAdapter implements HttpClientAdapter {
@@ -70,7 +70,7 @@ Future<void> _loadFonts() async {
   }
 }
 
-/// Pasang [KusumaVisionApp] utuh (router + shell navbar) di atas API palsu.
+/// Pasang [Radius OLTApp] utuh (router + shell navbar) di atas API palsu.
 Future<void> pumpFakeApp(
   WidgetTester t, {
   Map<String, Object> fixtures = const {},
@@ -92,7 +92,7 @@ Future<void> pumpFakeApp(
       authControllerProvider.overrideWith(LoggedInAuth.new),
       initialThemeModeProvider.overrideWithValue(theme),
     ],
-    child: const KusumaVisionApp(),
+    child: const Radius OLTApp(),
   ));
   await settle(t);
 }

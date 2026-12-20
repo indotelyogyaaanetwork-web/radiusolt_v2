@@ -1,7 +1,7 @@
-# KusumaVision NMS — Aplikasi Android (Flutter)
+# Radius OLT — Aplikasi Android (Flutter)
 
 Aplikasi pendamping (versi **1.9.0+30**) untuk memonitor & memprovisioning OLT/ONU FTTH dari HP,
-mengonsumsi **REST API v1** KusumaVision NMS (`/api/v1`, lihat `../docs/API.md`). Cara memakainya
+mengonsumsi **REST API v1** Radius OLT (`/api/v1`, lihat `../docs/API.md`). Cara memakainya
 dijelaskan di bab "Aplikasi Android" panduan pengguna PDF (`../docs/panduan/`).
 
 ## Fitur
@@ -44,7 +44,7 @@ flutter build apk --release
 ```
 
 APK: skrip menghasilkan `app-arm64-v8a-release.apk` + `app-armeabi-v7a-release.apk` (split per ABI) dan
-menyalinnya ke `public/downloads/kusumavision-nms.apk` / `kusumavision-nms-arm32.apk`; build manual di atas
+menyalinnya ke `public/downloads/radius-olt.apk` / `radius-olt-arm32.apk`; build manual di atas
 menghasilkan `app-release.apk` universal. Semua di `mobile/build/app/outputs/flutter-apk/`.
 **Bump `version:` di `pubspec.yaml` tiap rilis** — `versionCode` yang sama ditolak Android saat update.
 

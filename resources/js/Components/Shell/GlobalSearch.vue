@@ -12,7 +12,7 @@ const emit = defineEmits(['update:open']);
 // Label sumber hasil mengikuti identitas aplikasi di Pengaturan › Umum,
 // bukan nama hardcoded — supaya tidak menyimpang dari sidebar/footer.
 const page = usePage();
-const appName = computed(() => page.props.branding?.name ?? 'KusumaVision');
+const appName = computed(() => page.props.branding?.name ?? 'Radius OLT');
 
 const query = ref('');
 const results = ref([]);

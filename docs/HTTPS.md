@@ -1,4 +1,4 @@
-# Menjalankan KusumaVision NMS lewat HTTPS
+# Menjalankan Radius OLT lewat HTTPS
 
 Panduan langkah demi langkah supaya NMS dibuka lewat `https://nms.domain-anda.com`, untuk instalasi
 `install.sh`, manual, maupun Docker. `install.sh` hanya menyiapkan nginx **port 80** (HTTP). HTTPS
@@ -139,7 +139,7 @@ certbot mencari blok `server` nginx yang `server_name`-nya memuat domain tersebu
 `APP_URL` diisi IP (bawaan `install.sh`), domainnya belum ada di sana:
 
 ```bash
-grep -n server_name /etc/nginx/sites-available/kusumavision-nms
+grep -n server_name /etc/nginx/sites-available/radius-olt
 ```
 
 Bila domain belum tercantum, edit baris itu menjadi, misalnya:
@@ -164,7 +164,7 @@ sudo certbot --nginx -d nms.example.com
 certbot menanyakan email (untuk peringatan kedaluwarsa) dan persetujuan ToS. Bila ditanya soal
 pengalihan, pilih **Redirect** (HTTP → HTTPS).
 
-Yang diubah certbot di `/etc/nginx/sites-available/kusumavision-nms`:
+Yang diubah certbot di `/etc/nginx/sites-available/radius-olt`:
 
 - blok asli kini `listen 443 ssl` + baris `ssl_certificate …` (bertanda `# managed by Certbot`);
 - muncul blok baru di port 80 yang mengalihkan `nms.example.com` ke `https://` dan menjawab **404**
@@ -243,7 +243,7 @@ Origin Certificate gratis, berlaku hingga 15 tahun (tanpa perpanjangan), dan dip
    sudo chmod 600 /etc/ssl/cloudflare/nms.example.com.key
    ```
 
-3. Edit `/etc/nginx/sites-available/kusumavision-nms`. **Di dalam** blok `server` yang sudah ada, di
+3. Edit `/etc/nginx/sites-available/radius-olt`. **Di dalam** blok `server` yang sudah ada, di
    bawah `listen [::]:80;`, tambahkan:
 
    ```nginx
@@ -465,7 +465,7 @@ TELNET_PROXY_WS_URL=/telnet-ws
 ```bash
 php artisan config:cache
 php artisan queue:restart
-sudo supervisorctl restart kusumavision-telnet-proxy
+sudo supervisorctl restart radiusolt-telnet-proxy
 sudo systemctl reload php8.3-fpm          # sesuaikan versi PHP Anda
 ```
 

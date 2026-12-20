@@ -101,7 +101,7 @@ class AppPalette {
 }
 
 /// Warna aplikasi — **selalu mengikuti tema aktif**. Nilainya dibaca dari palet
-/// yang dipasang [KusumaVisionApp] lewat [use]; saat tema berganti, akar aplikasi
+/// yang dipasang [Radius OLTApp] lewat [use]; saat tema berganti, akar aplikasi
 /// menandai seluruh pohon widget untuk dibangun ulang (state tetap utuh), jadi
 /// cukup tulis `AppColors.primary` di `build` seperti biasa.
 ///

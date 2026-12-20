@@ -1,4 +1,4 @@
-# KusumaVision NMS — REST API v1
+# Radius OLT — REST API v1
 
 API untuk **memonitor jaringan FTTH/GPON** dari aplikasi lain (web app lain,
 aplikasi Android, backend billing, dsb) plus sejumlah aksi tulis yang dipakai

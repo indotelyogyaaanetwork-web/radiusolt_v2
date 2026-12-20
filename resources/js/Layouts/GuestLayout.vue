@@ -14,7 +14,7 @@ const ParticleNetwork = defineAsyncComponent(
 );
 
 const page = usePage();
-const appName = computed(() => page.props.branding?.name ?? 'KusumaVision');
+const appName = computed(() => page.props.branding?.name ?? 'Radius OLT');
 // Atribusi pemilik permanen (konstanta backend GeneralSetting::OWNER), bukan dari Settings.
 const owner = computed(() => page.props.branding?.owner ?? 'PT Berkah Media Kusuma Vision');
 const copyrightYear = computed(() => page.props.branding?.copyright_year ?? '2026');
@@ -48,7 +48,7 @@ const copyrightYear = computed(() => page.props.branding?.copyright_year ?? '202
         <Link href="/" class="relative flex flex-col items-center gap-2">
             <ApplicationLogo class="h-14 w-auto" />
             <div class="text-center">
-                <div class="text-lg font-bold text-white">KusumaVision NMS</div>
+                <div class="text-lg font-bold text-white">Radius OLT</div>
                 <div class="text-[11px] text-slate-500">ZTE OLT Management & Provisioning Platform</div>
             </div>
         </Link>

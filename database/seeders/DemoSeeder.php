@@ -46,17 +46,17 @@ class DemoSeeder extends Seeder
         }
 
         User::updateOrCreate(
-            ['email' => 'admin@kusumavision.test'],
+            ['email' => 'admin@radiusolt.test'],
             ['name' => 'Admin Demo', 'role' => UserRole::Admin, 'password' => Hash::make($password), 'email_verified_at' => now()],
         );
 
         User::updateOrCreate(
-            ['email' => 'demo@kusumavision.test'],
+            ['email' => 'demo@radiusolt.test'],
             ['name' => 'Pengguna Demo', 'role' => UserRole::Demo, 'password' => Hash::make($password), 'email_verified_at' => now()],
         );
 
         if ($generated) {
-            $this->command?->warn("Password akun demo (admin@kusumavision.test & demo@kusumavision.test): {$password}");
+            $this->command?->warn("Password akun demo (admin@radiusolt.test & demo@radiusolt.test): {$password}");
         }
     }
 

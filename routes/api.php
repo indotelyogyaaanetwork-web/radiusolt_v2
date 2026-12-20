@@ -23,7 +23,7 @@ use Illuminate\Support\Facades\Route;
 
 /*
 |--------------------------------------------------------------------------
-| REST API v1 (KusumaVision NMS)
+| REST API v1 (Radius OLT)
 |--------------------------------------------------------------------------
 | API monitoring + aksi untuk web aplikasi lain & aplikasi Android (mobile/).
 | Autentikasi: Bearer token (Laravel Sanctum). Lihat docs/API.md.

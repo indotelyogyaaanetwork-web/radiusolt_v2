@@ -262,7 +262,7 @@ Satu foto per ODP (unggah baru menimpa yang lama), untuk dokumentasi lapangan.
   bila gambar memang lebih besar, karena cwebp juga akan MEMPERBESAR gambar kecil). Kalau `cwebp`
   tak ada, foto tetap tersimpan dalam format aslinya (fitur tidak mati, berkas lebih besar).
 - **Batas**: `jpg/jpeg/png/webp`, maks 12 MB (`OdpPhotoService::MAX_KILOBYTES`). PHP-FPM harus
-  `upload_max_filesize ≥ 12M` — `install.sh` menulis `99-kusumavision-uploads.ini` (16M/20M);
+  `upload_max_filesize ≥ 12M` — `install.sh` menulis `99-radiusolt-uploads.ini` (16M/20M);
   `scripts/check-requirements.sh` memperingatkan bila lebih kecil.
 - **Cache**: nama berkas acak + query `?v=` (hash path) → URL berubah tiap foto diganti, jadi respons
   boleh `Cache-Control: private, max-age=604800`.

@@ -16,8 +16,8 @@
              │ SNMP & CLI telnet SINKRON (aksi user)
              │ dispatch job ─► Redis (cache · sesi · queue)
              ▼
- kusumavision-scheduler  (schedule:work)  ── olts:poll tiap menit, backup 02:30, RX agg/prune …
- kusumavision-worker     (queue:work redis --tries=1)
+ radiusolt-scheduler  (schedule:work)  ── olts:poll tiap menit, backup 02:30, RX agg/prune …
+ radiusolt-worker     (queue:work redis --tries=1)
    PollOltJob ─┬─ ZTE     : bin/kv-snmp-poller (Go) ─gagal→ OltSnmpClient (PHP)
                └─ non-ZTE : CDataOltScanner (C-Data EPON/GPON, HiOSO) via SmartOltSnmpServiceResolver
             → last_test_result (JSON) + onu_rx_samples → AlarmEvaluator
@@ -30,7 +30,7 @@
  (opsional) Laravel ──HTTP NBI :7557 (jaringan privat)──► GenieACS ◄──CWMP :7547── ONU
             genieacs:match-onu (15 mnt) · perangkat terhubung · ubah WiFi
 
-Penyimpanan: PostgreSQL `kusumavision_nms` (inventory, registrasi, alarm, audit, ODP/peta, setelan)
+Penyimpanan: PostgreSQL `radius_olt` (inventory, registrasi, alarm, audit, ODP/peta, setelan)
              Redis (cache, sesi, queue, tiket telnet) · snmp_olts.last_test_result = cache live-state
 ```
 
@@ -39,9 +39,9 @@ Penyimpanan: PostgreSQL `kusumavision_nms` (inventory, registrasi, alarm, audit,
 | Proses | Perintah | Peran |
 |--------|----------|-------|
 | PHP-FPM (vhost nginx) | — | Web Inertia + REST API v1 |
-| `kusumavision-worker` | `php artisan queue:work redis --tries=1` | Semua job antrean (polling, backup, salin ONU, TR069 massal, push FCM) |
-| `kusumavision-scheduler` | `php artisan schedule:work` | Menjalankan jadwal `routes/console.php` |
-| `kusumavision-telnet-proxy` | `php artisan telnet:proxy` | Jembatan WebSocket ↔ telnet untuk terminal browser |
+| `radiusolt-worker` | `php artisan queue:work redis --tries=1` | Semua job antrean (polling, backup, salin ONU, TR069 massal, push FCM) |
+| `radiusolt-scheduler` | `php artisan schedule:work` | Menjalankan jadwal `routes/console.php` |
+| `radiusolt-telnet-proxy` | `php artisan telnet:proxy` | Jembatan WebSocket ↔ telnet untuk terminal browser |
 
 Nama program sama di supervisor `install.sh` dan `docker/supervisord.conf`. Horizon terpasang
 sebagai paket, tetapi worker produksi memakai `queue:work` biasa. Poller Go **bukan daemon** —

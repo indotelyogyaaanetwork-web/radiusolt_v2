@@ -1,6 +1,6 @@
-# KusumaVision NMS — kebijakan pelaporan celah keamanan (RFC 9116)
+# Radius OLT — kebijakan pelaporan celah keamanan (RFC 9116)
 # PT BERKAH MEDIA KUSUMA VISION (BMKV)
-Contact: mailto:misbakhulmunir@kusumavision.net
+Contact: mailto:misbakhulmunir@radiusolt.net
 Expires: 2027-07-13T00:00:00.000Z
 Preferred-Languages: id, en
-Canonical: https://nms.kusumavision.net/.well-known/security.txt
+Canonical: https://nms.radiusolt.net/.well-known/security.txt

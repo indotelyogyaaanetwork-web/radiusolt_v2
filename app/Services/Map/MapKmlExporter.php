@@ -210,12 +210,12 @@ class MapKmlExporter
         $kml->appendChild($document);
 
         $this->appendText($doc, $document, 'name', sprintf(
-            'Peta ONU KusumaVision — %s%s',
+            'Peta ONU Radius OLT — %s%s',
             now()->format('d/m/Y H:i'),
             $oltId !== null ? ' · '.($olts->first()?->name ?? 'OLT #'.$oltId) : '',
         ));
         $this->appendText($doc, $document, 'description', implode("\n", [
-            'Ekspor pin ONU, ODP, OTB/ODC, dan catatan penjaluran FTTH dari NMS KusumaVision.',
+            'Ekspor pin ONU, ODP, OTB/ODC, dan catatan penjaluran FTTH dari NMS Radius OLT.',
             'Placemark membawa data kv_* (ExtendedData) — impor balik lewat Peta ONU agar cocok presisi.',
             'Jumlah: '.$pins->count().' pin ONU · '.$odpsPayload->count().' ODP · '.$nodesPayload->count().' OTB/ODC · '.$cables->count().' kabel · '.$records->count().' catatan.',
         ]));

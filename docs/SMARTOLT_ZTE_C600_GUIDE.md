@@ -1,4 +1,4 @@
-# Panduan SmartOLT ZTE C600 (Titan) — KusumaVision NMS
+# Panduan SmartOLT ZTE C600 (Titan) — Radius OLT
 
 > **Status: terverifikasi live.** Seluruh OID di dokumen ini dipetakan kolom-per-kolom terhadap OLT
 > C600 sungguhan (`sysDescr` = `ZXA10 C600, ZTE ZXA10 Software Version: V1.2.2`) pada **15 Juli 2026**,

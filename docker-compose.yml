@@ -1,4 +1,4 @@
-# KusumaVision NMS — stack "appliance" (install lengkap di 1 PC seperti NetNumen).
+# Radius OLT — stack "appliance" (install lengkap di 1 PC seperti NetNumen).
 #
 #   cp .env.docker.example .env      # sekali, lalu edit password bila perlu
 #   docker compose up -d --build     # bangun & jalankan
@@ -12,7 +12,7 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-    image: kusumavision/nms:latest
+    image: radius-olt/nms:latest
     restart: unless-stopped
     depends_on:
       db:
@@ -59,13 +59,13 @@ services:
     image: postgres:16-alpine
     restart: unless-stopped
     environment:
-      POSTGRES_DB: ${DB_DATABASE:-kusumavision_nms}
-      POSTGRES_USER: ${DB_USERNAME:-kusumavision}
-      POSTGRES_PASSWORD: ${DB_PASSWORD:-kusumavision}
+      POSTGRES_DB: ${DB_DATABASE:-radius_olt}
+      POSTGRES_USER: ${DB_USERNAME:-radiusolt}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-radiusolt}
     volumes:
       - pgdata:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U ${DB_USERNAME:-kusumavision} -d ${DB_DATABASE:-kusumavision_nms}"]
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USERNAME:-radiusolt} -d ${DB_DATABASE:-radius_olt}"]
       interval: 10s
       timeout: 5s
       retries: 10

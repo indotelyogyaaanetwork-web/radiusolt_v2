@@ -3,14 +3,14 @@
 > **Status per 1 Okt 2026:** dokumen ini **catatan historis** instalasi pertama (25–28 Mei 2026) dan tidak
 > diperbarui lagi. Untuk instalasi baru pakai [INSTALL.md](INSTALL.md); peta semua dokumen ada di
 > [docs/README.md](README.md). Yang sudah berubah sejak catatan ini:
-> - Daemon Supervisor kini **tiga**: `kusumavision-worker`, `kusumavision-scheduler`, dan
->   `kusumavision-telnet-proxy` (terminal telnet di browser, di-proxy nginx `/telnet-ws`).
+> - Daemon Supervisor kini **tiga**: `radiusolt-worker`, `radiusolt-scheduler`, dan
+>   `radiusolt-telnet-proxy` (terminal telnet di browser, di-proxy nginx `/telnet-ws`).
 > - Polling terjadwal memakai **Go SNMP poller** (`bin/kv-snmp-poller`, `SNMP_POLLER_DRIVER=go` — diisi
 >   otomatis oleh `install.sh`).
 > - Klien Redis produksi `REDIS_CLIENT=phpredis` (paket Predis masih terpasang, tidak dipakai).
 > - Test suite kini ratusan test (dulu 73), **wajib** dijalankan lewat `bash scripts/test.sh` — bukan `php artisan test`
 >   (lihat [handbook 04](handbook/04-instalasi-deploy.md)).
-> - Upload foto ODP butuh `upload_max_filesize ≥ 12M` (override `99-kusumavision-uploads.ini`) dan biner
+> - Upload foto ODP butuh `upload_max_filesize ≥ 12M` (override `99-radiusolt-uploads.ini`) dan biner
 >   `cwebp` (opsional).
 
 Tanggal instalasi: 2026-05-25
@@ -49,7 +49,7 @@ The application is configured for:
 - Production local URL: `http://<IP-LAN>
 - Laravel environment: `production`
 - Debug mode: off
-- PostgreSQL database: `kusumavision_nms`
+- PostgreSQL database: `radius_olt`
 - Redis cache/session/queue
 - Encrypted Redis-backed sessions
 - Reverb broadcasting
@@ -61,7 +61,7 @@ The `.env` file is ignored by Git and permissioned as `640 root:www-data`.
 
 ## Network & Host Hardening
 
-- Nginx serves only `/var/www/KusumaVisionNMS/public`.
+- Nginx serves only `/var/www/RadiusOLT/public`.
 - Nginx denies dotfiles and common sensitive file extensions.
 - Nginx security headers enabled: `X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`, and `Permissions-Policy`.
 - Nginx HTTP allow-list includes private LAN ranges plus `<subnet-admin>`.
@@ -74,8 +74,8 @@ The `.env` file is ignored by Git and permissioned as `640 root:www-data`.
 
 ## Background Processes
 
-- `kusumavision-worker` runs `php artisan queue:work redis --tries=1` via Supervisor as `www-data`.
-- `kusumavision-scheduler` runs `php artisan schedule:work` via Supervisor as `www-data`.
+- `radiusolt-worker` runs `php artisan queue:work redis --tries=1` via Supervisor as `www-data`.
+- `radiusolt-scheduler` runs `php artisan schedule:work` via Supervisor as `www-data`.
 - Scheduler dispatches `php artisan olts:poll` every minute; each OLT is polled only when its configured interval is due.
 
 ## Verified

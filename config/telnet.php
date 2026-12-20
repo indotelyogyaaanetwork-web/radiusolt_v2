@@ -9,7 +9,7 @@ return [
     ],
 
     // Public WebSocket base URL the browser connects to. In production this is the
-    // nginx-proxied wss endpoint (e.g. wss://nms.kusumavision.net/telnet-ws).
+    // nginx-proxied wss endpoint (e.g. wss://nms.radiusolt.net/telnet-ws).
     // Leave null in local dev to derive ws://<request-host>:<proxy port>.
     'ws_url' => env('TELNET_PROXY_WS_URL'),
 

@@ -1,12 +1,12 @@
 # Local Production Hardening
 
-Dokumen ini mencatat baseline production lokal untuk server KusumaVision NMS.
+Dokumen ini mencatat baseline production lokal untuk server Radius OLT.
 Targetnya adalah aplikasi tetap bisa diakses dari jaringan operasional, tetapi file secret,
 debug output, SSH password login, dan port publik yang tidak perlu tetap tertutup.
 
 > **Status per 1 Okt 2026:** baseline di bawah ditulis Mei 2026 untuk akses **HTTP polos di LAN** dan
 > masih berguna sebagai contoh hardening instalasi `install.sh`. Yang perlu disesuaikan:
-> - Tiga daemon Supervisor (daftar §Supervisor sudah diperbarui): `kusumavision-telnet-proxy`
+> - Tiga daemon Supervisor (daftar §Supervisor sudah diperbarui): `radiusolt-telnet-proxy`
 >   (`php artisan telnet:proxy`, di-proxy nginx `/telnet-ws`) ikut di-restart setelah deploy.
 > - Langkah deploy lengkap (composer, build, Go poller, migrate, cache, restart) ada di
 >   [INSTALL.md §9](INSTALL.md#9-update-ke-versi-baru).
@@ -14,12 +14,12 @@ debug output, SSH password login, dan port publik yang tidak perlu tetap tertutu
 >   Cloudflare "Flexible"/load balancer di host lain, isi `TRUSTED_PROXIES` (lihat INSTALL.md §9).
 > - Aplikasi sendiri kini mengirim header **CSP** (`App\Http\Middleware\ContentSecurityPolicy`, termasuk
 >   `frame-ancestors 'self'`); upload foto ODP butuh PHP-FPM `upload_max_filesize ≥ 12M`
->   (`99-kusumavision-uploads.ini`, ditulis `install.sh`).
+>   (`99-radiusolt-uploads.ini`, ditulis `install.sh`).
 
 ## Current Baseline
 
 - App URL: `http://<IP-LAN>
-- Web root: `/var/www/KusumaVisionNMS/public`
+- Web root: `/var/www/RadiusOLT/public`
 - Runtime: Nginx, PHP-FPM 8.3, PostgreSQL, Redis, Supervisor
 - Queue: `php artisan queue:work redis --tries=1`
 - Scheduler: `php artisan schedule:work`
@@ -44,21 +44,21 @@ CACHE_STORE=redis
 Permission secret:
 
 ```bash
-chown root:www-data /var/www/KusumaVisionNMS/.env
-chmod 640 /var/www/KusumaVisionNMS/.env
+chown root:www-data /var/www/RadiusOLT/.env
+chmod 640 /var/www/RadiusOLT/.env
 ```
 
 Deploy/refresh production cache:
 
 ```bash
-cd /var/www/KusumaVisionNMS
+cd /var/www/RadiusOLT
 npm run build
 php artisan migrate --force
 php artisan optimize:clear
 php artisan optimize
 chown -R www-data:www-data storage bootstrap/cache
 php artisan queue:restart
-supervisorctl restart kusumavision-telnet-proxy
+supervisorctl restart radiusolt-telnet-proxy
 ```
 
 Test **selalu** lewat skrip pembungkus, jangan `php artisan test` polos. Di mesin yang config-nya
@@ -76,12 +76,12 @@ tidak disentuh) dan menolak jalan kecuali koneksi benar-benar sqlite `:memory:`.
 Site production berada di:
 
 ```text
-/etc/nginx/sites-available/kusumavision-nms
+/etc/nginx/sites-available/radius-olt
 ```
 
 Baseline penting:
 
-- `root /var/www/KusumaVisionNMS/public;`
+- `root /var/www/RadiusOLT/public;`
 - `server_tokens off;`
 - deny dotfiles dan file sensitif seperti `.env`, `.sql`, `.bak`, `.log`, `.yml`
 - security headers:
@@ -108,7 +108,7 @@ systemctl reload nginx
 Production override:
 
 ```text
-/etc/php/8.3/fpm/conf.d/99-kusumavision-production.ini
+/etc/php/8.3/fpm/conf.d/99-radiusolt-production.ini
 ```
 
 Current settings:
@@ -134,7 +134,7 @@ systemctl restart php8.3-fpm
 Hardening drop-in:
 
 ```text
-/etc/ssh/sshd_config.d/99-kusumavision-hardening.conf
+/etc/ssh/sshd_config.d/99-radiusolt-hardening.conf
 ```
 
 Current baseline:
@@ -180,10 +180,10 @@ ufw allow from 10.0.0.0/8 to any port 22 proto tcp comment 'SSH private LAN'
 ufw allow from 172.16.0.0/12 to any port 22 proto tcp comment 'SSH private LAN'
 ufw allow from <SUBNET_ADMIN> to any port 22 proto tcp comment 'SSH trusted public subnet'
 
-ufw allow from 192.168.0.0/16 to any port 80 proto tcp comment 'KusumaVision HTTP private LAN'
-ufw allow from 10.0.0.0/8 to any port 80 proto tcp comment 'KusumaVision HTTP private LAN'
-ufw allow from 172.16.0.0/12 to any port 80 proto tcp comment 'KusumaVision HTTP private LAN'
-ufw allow from <SUBNET_ADMIN> to any port 80 proto tcp comment 'KusumaVision HTTP trusted public subnet'
+ufw allow from 192.168.0.0/16 to any port 80 proto tcp comment 'Radius OLT HTTP private LAN'
+ufw allow from 10.0.0.0/8 to any port 80 proto tcp comment 'Radius OLT HTTP private LAN'
+ufw allow from 172.16.0.0/12 to any port 80 proto tcp comment 'Radius OLT HTTP private LAN'
+ufw allow from <SUBNET_ADMIN> to any port 80 proto tcp comment 'Radius OLT HTTP trusted public subnet'
 ```
 
 Check:
@@ -197,9 +197,9 @@ ufw status verbose
 Process files:
 
 ```text
-/etc/supervisor/conf.d/kusumavision-worker.conf
-/etc/supervisor/conf.d/kusumavision-scheduler.conf
-/etc/supervisor/conf.d/kusumavision-telnet-proxy.conf
+/etc/supervisor/conf.d/radiusolt-worker.conf
+/etc/supervisor/conf.d/radiusolt-scheduler.conf
+/etc/supervisor/conf.d/radiusolt-telnet-proxy.conf
 ```
 
 Check:
@@ -211,9 +211,9 @@ supervisorctl status
 Expected:
 
 ```text
-kusumavision-worker:kusumavision-worker_00   RUNNING
-kusumavision-scheduler                       RUNNING
-kusumavision-telnet-proxy                    RUNNING
+radiusolt-worker:radiusolt-worker_00   RUNNING
+radiusolt-scheduler                       RUNNING
+radiusolt-telnet-proxy                    RUNNING
 ```
 
 ## Dependency Audits
@@ -260,7 +260,7 @@ Partner-owned rows stored before this rule are still re-checked when a CLI sessi
 socket is opened, so they cannot be used as a relay.
 
 After changing either variable run `php artisan config:cache` (and restart the worker and the
-telnet proxy: `supervisorctl restart kusumavision-worker kusumavision-telnet-proxy`).
+telnet proxy: `supervisorctl restart radiusolt-worker radiusolt-telnet-proxy`).
 
 ## Smoke Tests
 

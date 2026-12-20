@@ -413,7 +413,7 @@ class OnuMapController extends Controller
                 }
 
                 $response = Http::withHeaders([
-                    'User-Agent' => 'Mozilla/5.0 (KusumaVisionNMS Map Link Resolver)',
+                    'User-Agent' => 'Mozilla/5.0 (RadiusOLT Map Link Resolver)',
                 ])->timeout(8)->withOptions(['allow_redirects' => false])->get($current);
 
                 $location = (string) $response->header('Location');

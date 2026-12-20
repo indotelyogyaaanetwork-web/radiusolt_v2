@@ -276,7 +276,7 @@
     (area `.kv-app-scroll`), dan padding bawah halaman tidak lagi terlipat sehingga kartu terakhir tidak menempel ke
     footer. Berlaku sama untuk tema gelap dan terang.
   - Footer **tidak lagi menulis akhiran «NMS» ganda** (`branding.name` sudah memuat nama lengkap) dan label
-    «KusumaVision NMS» yang hardcoded di hasil palet pencarian diganti `appName` dari Pengaturan › Umum.
+    «Radius OLT» yang hardcoded di hasil palet pencarian diganti `appName` dari Pengaturan › Umum.
 - **Changed — `Components/Shell/GlobalSearch.vue`:** label sumber hasil pencarian memakai `appName`, bukan teks tetap.
 - **Fixed — `resources/css/app.css`:** `select.kv-filter-control` diberi `padding-right` + `background-position` supaya
   teks pilihan tidak tertimpa panah bawaan `<select>` pada select selebar auto («Semua Port», «Semua OLT», dll.).
@@ -1031,7 +1031,7 @@ Keduanya diganti dengan komponen permisif.
     galat, contoh domain `nms.example.com`.
   - Instalasi & operasional: `docs/INSTALL.md`, `DOCKER.md`, `BUILD_APK.md` (minSdk, split ABI, `API_BASE_URL` wajib),
     `DEMO_DEPLOYMENT.md`, `INSTALLATION_STATUS.md`, `LOCAL_PRODUCTION_HARDENING.md`, `mobile/README.md`; status di
-    `KusumaVision_NMS_PRD.md` & `SECURITY_AUDIT_2026-07.md` (dokumen historis).
+    `Radius_OLT_PRD.md` & `SECURITY_AUDIT_2026-07.md` (dokumen historis).
   - Panduan vendor: ZTE C300/C320 (matriks capability, deskripsi registrasi, matikan/nyalakan port, peringatan
     `shutdown ?`), ZTE C600 (provisioning Model B, discovery unconfigured) + 3 catatan SNMP C600, C-Data (penanda
     firmware V3, VLAN & port), HiOSO (HA7302 lengkap, aturan ubah nama, §7 ditandai tidak berlaku),
@@ -1128,7 +1128,7 @@ Keduanya diganti dengan komponen permisif.
 
 - Sengaja tetap Indonesia: teks yang disimpan/diantrekan sebagai data (pesan alarm + push, item progres task salin-ONU/TR069,
   error backup config, deskripsi audit) dan log. Rute `api` tak memasang `SetLocale` → pesan API tetap `id`.
-- Setelah update: `php artisan queue:restart` dan `supervisorctl restart kusumavision-telnet-proxy` (kode daemon berubah).
+- Setelah update: `php artisan queue:restart` dan `supervisorctl restart radiusolt-telnet-proxy` (kode daemon berubah).
 
 ## 2026-09-30 — Unconfigured ONU: Kolom "Pertama Terlihat" & Lencana Baru
 
@@ -1925,7 +1925,7 @@ Changed:
   kolom nama + ikon kamera + modal), `lang/{id,en}/flash.php`, `resources/js/lang/{id,en}.json`.
 - Mobile: `models/{odp,map_data}.dart` (+`photo_url`), Detail ODP & sheet ODP di peta menampilkan foto,
   `core/icons.dart` (image/imageOff), `pubspec.yaml` 1.4.0+19 → **1.4.1+20**.
-- `install.sh` — paket `webp` + tulis `99-kusumavision-uploads.ini` (16M/20M); `Dockerfile` — paket
+- `install.sh` — paket `webp` + tulis `99-radiusolt-uploads.ini` (16M/20M); `Dockerfile` — paket
   `webp` (docker/php.ini sudah 20M); `scripts/check-requirements.sh` — cek cwebp & `upload_max_filesize`.
 - `docs/API.md`, `docs/handbook/16-peta-onu.md`, `CLAUDE.md`.
 
@@ -1936,7 +1936,7 @@ Notes:
   tak ada di server ini; assertion "hasil benar-benar WebP" (header `RIFF`) dilewati otomatis bila
   biner cwebp tidak tersedia.
 - Server ini: `upload_max_filesize` PHP-FPM masih 2 MB (default) — foto HP 3–8 MB akan ditolak. Sudah
-  ditambah `/etc/php/8.3/fpm/conf.d/99-kusumavision-uploads.ini` (16M/20M) + reload php8.3-fpm.
+  ditambah `/etc/php/8.3/fpm/conf.d/99-radiusolt-uploads.ini` (16M/20M) + reload php8.3-fpm.
   nginx sudah `client_max_body_size 64M`.
 - Otorisasi murni lewat `PartnerOltScope` di route-model binding: partner yang menebak URL foto ODP
   OLT lain dapat 404, bukan berkasnya.
@@ -2041,9 +2041,9 @@ Notes:
   RUNNING. **Pelajaran**: checkout ini produksi, jadi menyimpan PHP yang membaca kolom baru **sebelum**
   migrasi dijalankan langsung membuat halaman peta 500 — tercatat 5 error antara 07:49–07:52 sampai
   `migrate --force` jalan. Lain kali: migrasi dulu, baru sentuh kode yang membacanya.
-- APK rilis dibangun & dipublikasikan: `net.kusumavision.nms` **1.4.0 (versionCode 2019)** —
-  arm64 20,9 MB di `/downloads/kusumavision-nms.apk`, arm32 18,4 MB di
-  `/downloads/kusumavision-nms-arm32.apk` (verifikasi `aapt2 dump badging` + HTTP 200).
+- APK rilis dibangun & dipublikasikan: `net.radiusolt.olt` **1.4.0 (versionCode 2019)** —
+  arm64 20,9 MB di `/downloads/radius-olt.apk`, arm32 18,4 MB di
+  `/downloads/radius-olt-arm32.apk` (verifikasi `aapt2 dump badging` + HTTP 200).
 
 ## 2026-08-10
 
@@ -2052,11 +2052,11 @@ Notes:
 Ditemukan saat mencari perkakas yang cocok untuk proyek ini: `php artisan test` polos di server ini
 **tidak** berjalan di sqlite seperti yang selama ini diasumsikan. `bootstrap/cache/config.php` produksi
 dimuat lebih dulu saat boot dan **menang** atas `<env>` di `phpunit.xml`, jadi koneksi resolve ke pgsql
-`kusumavision_nms`. Diukur langsung, bukan disimpulkan:
+`radius_olt`. Diukur langsung, bukan disimpulkan:
 
 ```
 APP_ENV=testing DB_CONNECTION=sqlite php artisan tinker --execute="echo config('database.default');"
-  cache prod aktif            -> pgsql | kusumavision_nms
+  cache prod aktif            -> pgsql | radius_olt
   APP_CONFIG_CACHE dialihkan  -> sqlite | :memory:
 ```
 
@@ -2296,7 +2296,7 @@ Notes:
 
 - Konfigurasi Docker sendiri **sudah benar** dan tak diubah: nginx `location /telnet-ws` sudah
   meneruskan `Upgrade`/`Connection` ke `127.0.0.1:6002`, supervisor sudah menjalankan
-  `kusumavision-telnet-proxy`, dan `TELNET_PROXY_*` sudah di-set di `docker-compose.yml`.
+  `radiusolt-telnet-proxy`, dan `TELNET_PROXY_*` sudah di-set di `docker-compose.yml`.
 - Bug ini mengenai **semua** deploy di port non-standar (mis. `php artisan serve --port=8000` +
   `TELNET_PROXY_WS_URL=/telnet-ws`), bukan Docker saja.
 - Pengguna Docker perlu **rebuild image** (`docker compose up -d --build`) karena perbaikannya ada di
@@ -2943,7 +2943,7 @@ Changed:
 
 Notes:
 
-- **Terbukti empiris**: dengan `bootstrap/cache/config.php` ada, `./vendor/bin/phpunit` polos melaporkan `default=pgsql db=kusumavision_nms env=production` — cache config menang atas seluruh blok `<env>` phpunit.xml. Ini yang bikin run pertama `ZoneTest` menabrak tabel `zones` produksi di sesi sebelumnya (selamat hanya karena transaksi `RefreshDatabase`). Sesudah perbaikan: `default=sqlite db=:memory: env=testing` **walau `config.php` prod tetap ada**.
+- **Terbukti empiris**: dengan `bootstrap/cache/config.php` ada, `./vendor/bin/phpunit` polos melaporkan `default=pgsql db=radius_olt env=production` — cache config menang atas seluruh blok `<env>` phpunit.xml. Ini yang bikin run pertama `ZoneTest` menabrak tabel `zones` produksi di sesi sebelumnya (selamat hanya karena transaksi `RefreshDatabase`). Sesudah perbaikan: `default=sqlite db=:memory: env=testing` **walau `config.php` prod tetap ada**.
 - Guard lapis-2 juga diverifikasi: dengan baris `APP_CONFIG_CACHE` sengaja dihapus, suite berhenti dengan pesan ABORT yang menyebut nilai produksi persis; dikembalikan → hijau lagi.
 - Suite penuh: **422/422 hijau** (418 + 4 test baru), Pint bersih.
 
@@ -3115,7 +3115,7 @@ Notes:
 - **Probe SNMP langsung** ke LAS GALERAS C600 (12 kolom tabel state `.1082.500.10.2.3.8.1.*` di 4 ONU nyata: 1 OffLine, 2 DyingGasp, 1 LOS) — TAK ADA kolom "cause" terpisah selain `phase_state` (kolom `.4`) sendiri. Ditemukan bonus: kolom `.5`/`.6` adalah timestamp SNMP DateAndTime asli (didekode, cocok tanggal live) — kemungkinan last-up/last-down time, TAPI urutan mana-yang-mana terbalik antar sampel & belum diverifikasi CLI, jadi SENGAJA tak dipakai di fix ini.
 - **Diverifikasi live end-to-end, dua jalur, terhadap OLT sungguhan** (LAS GALERAS C600, 1346 ONU) — `registeredOnus()` PHP dan binary Go yang baru dikompilasi keduanya dipanggil langsung (bukan cuma baca cache): hasil identik persis — 143 ONU pindah dari "Unknown" ke penyebab asli (`OffLine`/`DyingGasp`/`LOS`), 1203 tetap "Unknown" dan **100% di antaranya online** (nol ONU online dapat penyebab palsu).
 - `php artisan test` tak bisa jalan di server ini (limitasi lingkungan yang sama sepanjang sesi — `phpunit/phpunit` tak ter-install, `storage/logs` bukan milik user ini); `php -l` + `go test -mod=mod ./cmd/kv-snmp-poller/...` OK; verifikasi utama memakai panggilan langsung ke OLT produksi (lebih meyakinkan daripada unit test untuk kasus ini).
-- **Perlu restart manual**: binary baru sudah di disk tapi proses supervisor yang jalan masih pakai binary lama di memori — `supervisorctl restart kusumavision-worker` (atau nama program scheduler/queue yang sesuai) belum dijalankan sebagai bagian dari perubahan ini.
+- **Perlu restart manual**: binary baru sudah di disk tapi proses supervisor yang jalan masih pakai binary lama di memori — `supervisorctl restart radiusolt-worker` (atau nama program scheduler/queue yang sesuai) belum dijalankan sebagai bagian dari perubahan ini.
 
 ### Nama pelanggan sebagai teks utama di kolom ONU (Port ONUs & ONU Monitoring)
 
@@ -3269,7 +3269,7 @@ Notes:
 
 - Verifikasi live: API `GET /olts/2` (OLT-C300-SEKARJALAK) mengembalikan `KETANEN LAMA`/`GOTANJUNG`/`SEKARJALAK-MASAMUNE` sesuai grid web; token uji sementara dihapus setelah tes.
 - Tes `ApiV1Test` 9 passed; config cache prod dipulihkan (`config:cache`, cek `pgsql`) + reload php-fpm.
-- APK release dibuild via `bin/build-apk.sh` → `public/downloads/kusumavision-nms.apk` (arm64 20MB) + fallback arm32.
+- APK release dibuild via `bin/build-apk.sh` → `public/downloads/radius-olt.apk` (arm64 20MB) + fallback arm32.
 - Halaman ONU per-port mobile belum ikut menampilkan deskripsi (layarnya hanya terima oltId/slot/port, butuh fetch tambahan — di luar scope).
 
 ### Fix dropdown ODP terpotong di tabel Port ONU
@@ -3348,7 +3348,7 @@ Notes:
 
 - Efek samping positif: data halaman port ter-preload saat detail terbuka, dan `context.pop()` setelah Hapus ONU dari Detail kini mendarat di daftar port yang langsung ter-refresh (provider sudah di-invalidate), bukan balik ke halaman pencarian.
 - Cabang EPON (ONU tanpa `onu_id`, identitas MAC) tidak berubah — tetap buka halaman port dengan kotak cari terisi.
-- `flutter analyze` bersih; APK release dibangun via `bin/build-apk.sh` dan tersalin ke `public/downloads/kusumavision-nms.apk` (arm64) + `-arm32`.
+- `flutter analyze` bersih; APK release dibangun via `bin/build-apk.sh` dan tersalin ke `public/downloads/radius-olt.apk` (arm64) + `-arm32`.
 
 ### Fix: hasil Configure ONU tampil "Belum dieksekusi" di Riwayat Registrasi padahal sukses
 
@@ -3795,7 +3795,7 @@ Changed:
 
 Notes:
 
-- URL polos `/downloads/kusumavision-nms.apk` (tanpa `?v=`) masih tersaji stale dari edge sampai TTL habis (~2 jam) atau di-purge manual di dashboard Cloudflare (Caching → Custom Purge). Link tombol Settings sudah langsung benar.
+- URL polos `/downloads/radius-olt.apk` (tanpa `?v=`) masih tersaji stale dari edge sampai TTL habis (~2 jam) atau di-purge manual di dashboard Cloudflare (Caching → Custom Purge). Link tombol Settings sudah langsung benar.
 
 ### Mobile: perbaikan performa (aurora/blur) + fitur Hapus ONU (API v1 + Flutter) + fix reboot/rename non-ZTE
 
@@ -3885,14 +3885,14 @@ Notes:
 
 Changed:
 
-- `README.md` — dua blok clone (Cara Cepat `install.sh` dan Langkah 1) diganti dari SSH `git@github.com:Masamune21-dev/KusumaVisionNMS.git` ke HTTPS `https://github.com/Masamune21-dev/KusumaVisionNMS.git`, didahului `sudo mkdir -p KusumaVisionNMS` + `sudo chown "$USER:$USER" KusumaVisionNMS`.
+- `README.md` — dua blok clone (Cara Cepat `install.sh` dan Langkah 1) diganti dari SSH `git@github.com:indotelyogyaaanetwork-web/radiusolt_v2.git` ke HTTPS `https://github.com/indotelyogyaaanetwork-web/radiusolt_v2.git`, didahului `sudo mkdir -p RadiusOLT` + `sudo chown "$USER:$USER" RadiusOLT`.
 - `docs/INSTALL.md` — blok clone di "Jalur B — `install.sh`" disamakan (HTTPS + mkdir/chown).
-- `docs/handbook/04-instalasi-deploy.md` — placeholder `git clone <repo> /var/www/KusumaVisionNMS` diganti perintah konkret yang sama dengan README/INSTALL.
+- `docs/handbook/04-instalasi-deploy.md` — placeholder `git clone <repo> /var/www/RadiusOLT` diganti perintah konkret yang sama dengan README/INSTALL.
 
 Notes:
 
 - **Alasan (dari user):** clone SSH mensyaratkan SSH key terdaftar di GitHub — gagal untuk orang yang deploy dari server kosong. HTTPS bisa langsung jalan tanpa setup key.
-- `sudo mkdir` + `chown` ke user berjalan mencegah folder `/var/www/KusumaVisionNMS` jadi milik root (clone sebagai user biasa akan permission denied di `/var/www`).
+- `sudo mkdir` + `chown` ke user berjalan mencegah folder `/var/www/RadiusOLT` jadi milik root (clone sebagai user biasa akan permission denied di `/var/www`).
 - Dua penyesuaian dari perintah mentah user: `mkdir -p` (idempotent, aman diulang) dan `chown "$USER:$USER"` alih-alih hardcode `masamune:masamune` — README dibaca operator lain yang username servernya beda.
 - Murni dokumentasi; tak ada perubahan kode/skrip (`install.sh` tak menyentuh URL clone). Diverifikasi: `grep -rn "git@github.com"` di README/docs → nol hasil.
 
@@ -4030,7 +4030,7 @@ Notes:
 - **Verifikasi**: `npm run build` sukses (bundle memuat pesan EN + runtime vue-i18n); `migrate --force` OK; `route:cache` regen (route ter-cache) + `locale.update` terdaftar; `php-fpm` reload; `/login` HTTP 200 dengan `<html lang="id">` + prop `locale`/`locales` benar di data-page Inertia; **test suite: 344 lulus** (+5 LocaleTest baru), 1 gagal = pre-existing `ApiV1WriteTest::refresh_port_non_zte_queries_driver` (bukan regresi).
 - **Sisa rollout**: ~89 file Vue lain masih pakai teks Indonesia hardcoded (tetap tampil normal karena default `id`); diterjemahkan per-batch di sesi berikut. Backend flash message/validasi (`lang/id`,`lang/en`) belum dibuat (fase berikut).
 
-**Hotfix (sesi sama):** halaman Login blank hitam — `@` pada placeholder email di-parse sebagai sintaks *linked message* vue-i18n → `SyntaxError` di message-compiler → render Vue gagal total. Fix: **custom `messageCompiler`** di `resources/js/i18n.js` yang memperlakukan tiap pesan sebagai **teks literal + interpolasi `{param}` saja**, mematikan sintaks khusus vue-i18n (`@`linked, `|`plural, `{'literal'}`) yang jadi ranjau untuk 750+ string (email/`|`/dsb). Pure `String.replace`, tanpa eval (CSP aman). **Diverifikasi Playwright headless** (`nms.kusumavision.net/login`): nol pageerror/console-error, form ter-render, placeholder `@` tampil literal, switch ID→EN sukses ("Welcome Back" + `name@company.com`).
+**Hotfix (sesi sama):** halaman Login blank hitam — `@` pada placeholder email di-parse sebagai sintaks *linked message* vue-i18n → `SyntaxError` di message-compiler → render Vue gagal total. Fix: **custom `messageCompiler`** di `resources/js/i18n.js` yang memperlakukan tiap pesan sebagai **teks literal + interpolasi `{param}` saja**, mematikan sintaks khusus vue-i18n (`@`linked, `|`plural, `{'literal'}`) yang jadi ranjau untuk 750+ string (email/`|`/dsb). Pure `String.replace`, tanpa eval (CSP aman). **Diverifikasi Playwright headless** (`nms.radiusolt.net/login`): nol pageerror/console-error, form ter-render, placeholder `@` tampil literal, switch ID→EN sukses ("Welcome Back" + `name@company.com`).
 
 ## 2026-07-13
 
@@ -4052,15 +4052,15 @@ Notes:
 
 ### Perbaikan temuan scan keamanan (Pentest Tools): CSP header, security.txt, expose_php
 
-**Permintaan user:** perbaiki temuan laporan Website Vulnerability Scanner untuk `nms.kusumavision.net` (semua Low/Info): (1) Missing `Content-Security-Policy`; (2) Robots.txt found; (3) Server software/technology found; (4) `security.txt` missing.
+**Permintaan user:** perbaiki temuan laporan Website Vulnerability Scanner untuk `nms.radiusolt.net` (semua Low/Info): (1) Missing `Content-Security-Policy`; (2) Robots.txt found; (3) Server software/technology found; (4) `security.txt` missing.
 
 Changed:
 - `app/Http/Middleware/ContentSecurityPolicy.php` (baru) — set header CSP untuk respons HTML, **nonce per-request** via `Vite::useCspNonce()` (Vite `@vite` + Ziggy `@routes` ikut nonce yang sama). Policy: `default-src 'self'`, `script-src 'self' 'nonce-…'` (proteksi XSS nyata; satu-satunya skrip inline = blok Ziggy, ter-nonce), `style-src 'self' 'unsafe-inline' https://fonts.bunny.net` (ApexCharts/Leaflet/AOS menyuntik style inline), `img-src 'self' data: blob: https:` (tiles peta Google/OSM), `font-src` bunny.net, `connect-src 'self' wss:` (telnet WebSocket same-origin), `frame-ancestors/base-uri/object-src/form-action` dikunci, `upgrade-insecure-requests`. Lewati env lokal (vite HMR) & respons non-HTML (Inertia XHR JSON), dan tidak menggandakan bila header sudah ada.
 - `bootstrap/app.php` — daftarkan `ContentSecurityPolicy` di grup web (paling depan).
 - `resources/views/app.blade.php` — `@routes` → `@routes(nonce: \Illuminate\Support\Facades\Vite::cspNonce())`.
-- `public/.well-known/security.txt` (baru) — RFC 9116: Contact `misbakhulmunir@kusumavision.net` (pilihan user), Expires 2027-07-13, Preferred-Languages id/en, Canonical.
+- `public/.well-known/security.txt` (baru) — RFC 9116: Contact `misbakhulmunir@radiusolt.net` (pilihan user), Expires 2027-07-13, Preferred-Languages id/en, Canonical.
 - `docker/php.ini` — `expose_php = Off` (hilangkan sidik jari `X-Powered-By`).
-- **nginx FastCGI buffer** — `fastcgi_buffer_size 32k; fastcgi_buffers 16 16k; fastcgi_busy_buffers_size 64k` di blok `location ~ \.php$`. Ditambahkan di **live** (`/etc/nginx/sites-available/kusumavision-nms`) + template `install.sh` + `docker/nginx.conf`. Sebab: header `Link: preload` Vite + nonce membuat total header respons melebihi buffer FastCGI default (~8k) → **502 "upstream sent too big header"** (situs sempat 502 saat rollout, langsung dipulihkan dengan buffer ini).
+- **nginx FastCGI buffer** — `fastcgi_buffer_size 32k; fastcgi_buffers 16 16k; fastcgi_busy_buffers_size 64k` di blok `location ~ \.php$`. Ditambahkan di **live** (`/etc/nginx/sites-available/radius-olt`) + template `install.sh` + `docker/nginx.conf`. Sebab: header `Link: preload` Vite + nonce membuat total header respons melebihi buffer FastCGI default (~8k) → **502 "upstream sent too big header"** (situs sempat 502 saat rollout, langsung dipulihkan dengan buffer ini).
 
 Notes:
 - **Diverifikasi live** ke origin: homepage kembali `HTTP/2 200`; header CSP hadir & valid; nonce di header **identik** dengan nonce di semua tag `<script>`/`<link modulepreload>` (per-request); blok Ziggy inline ter-nonce (routing aman); tak ada skrip inline tanpa nonce; `/.well-known/security.txt` `200 text/plain`.
@@ -4278,17 +4278,17 @@ Notes:
 
 ### Welcome: refresh copy + tambah fitur baru + ganti kontak ke grup Telegram
 
-**Permintaan user:** update halaman Welcome dengan fitur-fitur baru bila ada + perbarui copy-nya; hapus nomor HP dan ganti dengan link grup Telegram `KusumaVisionNMS-Share` (`https://t.me/+RMTs-9c028g0MDdl`); tombol "Hubungi Kami" diarahkan ke grup Telegram.
+**Permintaan user:** update halaman Welcome dengan fitur-fitur baru bila ada + perbarui copy-nya; hapus nomor HP dan ganti dengan link grup Telegram `RadiusOLT-Share` (`https://t.me/+RMTs-9c028g0MDdl`); tombol "Hubungi Kami" diarahkan ke grup Telegram.
 
 Changed (`resources/js/Pages/Welcome.vue`):
 - **Fitur baru diangkat** (sebelumnya belum tampil): kartu **Multi-Vendor OLT** (ZTE + C-Data + HiOSO/V-Sol, gantikan kartu "OLT C-Data"), **Peta ONU**, **Aplikasi Android** (push FCM Firebase) — ketiganya badge "Baru". Kartu Provisioning kini sebut TR-069 massal & salin-ONU antar port; kartu notifikasi jadi "Telegram & Push"; Role-based jadi "Role-based & Multi-Tenant" (partner OLT privat).
 - **Copy diperbarui**: paragraf hero sebut multi-vendor (C-Data & HiOSO) + peta ONU + app Android; hero pills, marquee, modul, dan hardware showcase ditambah HiOSO/V-Sol, Peta ONU, Aplikasi Android, Push Notification, TR-069 Massal. Stats band: "Seri OLT ZTE"→"Vendor OLT Didukung (ZTE·C-Data·HiOSO)", "Berbasis Web"→"Web + Aplikasi Android", modul 12+→14+.
-- **Kontak**: hapus nomor HP `+62 858-…` di footer, ganti item **Grup Telegram · KusumaVisionNMS-Share** (link `t.me/+RMTs-9c028g0MDdl`, ikon Send). Tombol **Hubungi Kami** (final CTA) kini buka grup Telegram di tab baru (bukan lagi anchor `#kontak`). Import `Phone` dihapus (tak terpakai), tambah `Smartphone`.
+- **Kontak**: hapus nomor HP `+62 858-…` di footer, ganti item **Grup Telegram · RadiusOLT-Share** (link `t.me/+RMTs-9c028g0MDdl`, ikon Send). Tombol **Hubungi Kami** (final CTA) kini buka grup Telegram di tab baru (bukan lagi anchor `#kontak`). Import `Phone` dihapus (tak terpakai), tambah `Smartphone`.
 
 Changed (`README.md` + gambar):
 - **Screenshot landing basi diregenerasi** — `public/img/welcome.webp` (sebelumnya Jun 1, desain landing lama) di-capture ulang via skill `snapshot` (`ONLY=welcome npm run snapshot`) → kini menampilkan Welcome hasil rombak (hero pills & copy multi-vendor baru).
 - **Galeri "Tampilan Aplikasi" diperluas** pakai screenshot fresh (Jul 10): tambah baris ONU Monitoring + Detail Port PON, Peta ONU + Alarm Center, ONU per Port + Report. Sub-judul disebut multi-vendor + peta + Android.
-- **Section baru "Komunitas & Dukungan"** dengan link **Grup Telegram — KusumaVisionNMS-Share** (`t.me/+RMTs-9c028g0MDdl`).
+- **Section baru "Komunitas & Dukungan"** dengan link **Grup Telegram — RadiusOLT-Share** (`t.me/+RMTs-9c028g0MDdl`).
 
 Changed (Tech Stack — Welcome + README):
 - **Welcome techStack** dari 6 → 8 logo: tambah **Tailwind CSS** & **Flutter (Aplikasi Android)**; grid `lg:grid-cols-6` → `md/lg:grid-cols-4` (rapi 2×4). Logo baru `public/img/tech/tailwind.svg` + `flutter.svg` (gaya monokrom Simple Icons seperti set lama; terverifikasi render via Chromium).
@@ -4296,7 +4296,7 @@ Changed (Tech Stack — Welcome + README):
 
 Notes: `npx vite build` sukses tanpa error (chunk `Welcome-*.js` ter-emit; warning ukuran chunk pra-ada). Screenshot: app live `https://127.0.0.1` (200), Playwright+cwebp tersedia. Tidak menyentuh backend/route. Deploy: cukup rebuild aset FE (`npm run build`) — tak perlu restart daemon.
 
-### Security review nms.kusumavision.net: fix injeksi CLI + patch CVE dependency + hardening
+### Security review nms.radiusolt.net: fix injeksi CLI + patch CVE dependency + hardening
 
 **Permintaan user:** minta di-pentest/di-tes keamanan web-nya sendiri ("andai kamu hacker, apa yang kamu lakukan"). Karena punya source, dilakukan audit kode attack-surface langsung, lalu kerjakan semua remediasi.
 
@@ -4344,7 +4344,7 @@ Changed:
 Notes:
 - Perbaikan label berlaku ke SEMUA kanal: web (`alarm.message`), Telegram (body), push FCM (title+body), API (`type_label`). Push FCM latar belakang otomatis benar karena title/body dikendalikan server — tak perlu ubah kode Dart untuk isi push; perubahan Dart hanya untuk menampilkan nama pelanggan di list alarm dalam app.
 - Verifikasi: `AlarmEngineTest` 16 passed; suite Api/FCM/Telegram/Support 84 passed. 1 gagal `refresh_port_non_zte` = **PRE-EXISTING** (terbukti gagal identik via `git stash`, di luar area ini). Pint bersih; `flutter analyze` file berubah: no issues.
-- Deploy: kode job/service berubah → prod perlu `php artisan config:cache` (sudah) + `php artisan queue:restart` (worker `kusumavision-worker`). APK perlu rebuild `bash bin/build-apk.sh` untuk membawa perubahan mobile.
+- Deploy: kode job/service berubah → prod perlu `php artisan config:cache` (sudah) + `php artisan queue:restart` (worker `radiusolt-worker`). APK perlu rebuild `bash bin/build-apk.sh` untuk membawa perubahan mobile.
 
 ### Refresh galeri Welcome: 11 tab screenshot baru + dedup gambar c320
 
@@ -4413,7 +4413,7 @@ Notes:
 ### Fix: Docker halaman blank putih — nginx baru buang port dari HTTP_HOST → URL aset salah port
 
 **Keluhan user:** setelah fix build Ziggy (di bawah), `docker compose up` sukses & container Healthy,
-tapi buka `http://localhost:8080` → **halaman putih** (judul tab "KusumaVision NMS" muncul = HTML/PHP
+tapi buka `http://localhost:8080` → **halaman putih** (judul tab "Radius OLT" muncul = HTML/PHP
 jalan, tapi body kosong, Vue tak pernah mount).
 
 **Diagnosis:** image nginx terbaru (bookworm, nginx ≥1.30) mengubah default `fastcgi_params`:
@@ -4488,7 +4488,7 @@ Changed:
 
 - `mobile/android/app/src/main/AndroidManifest.xml` — set `android:allowBackup="false"` + `android:fullBackupContent="false"` pada `<application>`; mencegah file token terenkripsi (secure storage) ikut ke Google Auto-Backup / ADB backup.
 - `mobile/lib/core/providers.dart` — `secureStoreProvider` kini memakai `FlutterSecureStorage(aOptions: AndroidOptions(encryptedSharedPreferences: true))` → EncryptedSharedPreferences (AES-256, Jetpack Security), lebih kuat dari default RSA-wrapped prefs.
-- `bin/build-apk.sh` — build memakai `--split-per-abi --target-platform android-arm,android-arm64` (buang x86_64 emulator-only); menyalin `app-arm64-v8a-release.apk` → `public/downloads/kusumavision-nms.apk` (download utama) + `app-armeabi-v7a-release.apk` → `kusumavision-nms-arm32.apk` (fallback HP 32-bit).
+- `bin/build-apk.sh` — build memakai `--split-per-abi --target-platform android-arm,android-arm64` (buang x86_64 emulator-only); menyalin `app-arm64-v8a-release.apk` → `public/downloads/radius-olt.apk` (download utama) + `app-armeabi-v7a-release.apk` → `radius-olt-arm32.apk` (fallback HP 32-bit).
 - `mobile/pubspec.yaml` — bump versi `1.1.5+9` → `1.1.6+10` untuk rilis APK. (Sempat hapus `cupertino_icons` lalu **dikembalikan** — lihat Notes.)
 
 Notes:
@@ -4496,7 +4496,7 @@ Notes:
 - **Audit ukuran:** APK universal 53MB karena membundel 3 ABI (arm64 17.4MB + armeabi-v7a 15.0MB + x86_64 18.7MB uncompressed) — aplikasi terkompilasi 3×. `--split-per-abi` + buang x86_64 memangkas hasil jadi **arm64 19.9MB + arm32 17.4MB** (~64% lebih kecil) tanpa ubah kode/UI. Font (Inter/Sora/JetBrainsMono, total 1.2MB) sengaja tidak disentuh (offline-first by design).
 - **`cupertino_icons` dikembalikan:** sempat dihapus (0 penggunaan di lib kita), tapi build memunculkan warning `Expected to find fonts for (packages/cupertino_icons/CupertinoIcons…)` — ada referensi `CupertinoIcons` reachable dari framework/dependency, risiko glyph kosong (tofu) di UI. Karena font ikon **selalu di-tree-shake** (terbukti: `CupertinoIcons.ttf` 257KB → **848 byte**), menghapusnya tak menghemat apa pun; dikembalikan demi aman.
 - **Audit keamanan — sudah baik:** token di Keystore, tak ada `http://` cleartext, tak ada secret hardcoded (`google-services.json`/`key.properties` gitignored), 401 membersihkan sesi, permission minimal (INTERNET + POST_NOTIFICATIONS), tak ada logging sensitif.
-- **Build & verifikasi:** `bash bin/build-apk.sh` sukses → `public/downloads/kusumavision-nms.apk` (arm64, 19.9MB) + `kusumavision-nms-arm32.apk` (17.4MB, fallback). apksigner: **verified (v2 scheme, Android Debug key** — sama seperti sideload sebelumnya). `versionCode=2010` (arm64; `--split-per-abi` beri offset ABI 2000+10) & `1010` (arm32) — keduanya > 9 lama, update mulus. Hanya ABI arm (tanpa x86_64) di tiap APK. `flutter analyze` → No issues.
+- **Build & verifikasi:** `bash bin/build-apk.sh` sukses → `public/downloads/radius-olt.apk` (arm64, 19.9MB) + `radius-olt-arm32.apk` (17.4MB, fallback). apksigner: **verified (v2 scheme, Android Debug key** — sama seperti sideload sebelumnya). `versionCode=2010` (arm64; `--split-per-abi` beri offset ABI 2000+10) & `1010` (arm32) — keduanya > 9 lama, update mulus. Hanya ABI arm (tanpa x86_64) di tiap APK. `flutter analyze` → No issues.
 - **Belum dikerjakan (opsional):** R8 `minifyEnabled`/`shrinkResources` — dipisah karena perlu 1× uji build Firebase (refleksi).
 
 ## 2026-07-08
@@ -4539,7 +4539,7 @@ Tests: `AlarmEngineTest` (pola 2-poll + `test_transient_fault_recovers_before_co
 **Tests:** full suite `php artisan test` di sqlite **311 pass** (3 gagal: 2 kini diperbaiki + 1
 `ApiV1WriteTest::test_refresh_port_non_zte` 422 **pre-existing**, diverifikasi via git stash). ⚠️ **Test
 WAJIB dijalankan dgn config cache disingkirkan** — kalau tidak, `bootstrap/cache/config.php` (pgsql)
-menimpa sqlite phpunit.xml → test nyasar ke DB PRODUKSI. `queue:restart` agar worker `kusumavision-worker`
+menimpa sqlite phpunit.xml → test nyasar ke DB PRODUKSI. `queue:restart` agar worker `radiusolt-worker`
 memuat kode baru (hanya perubahan kode PHP, tak ada `.env`/config).
 
 ### Mode Bridge registrasi ONU ZTE (OLT gaya bridge / Bulumanis Lor) + fix copy/parser + VEIP
@@ -4747,12 +4747,12 @@ Notes:
 
 Changed:
 
-- `app/Http/Controllers/SettingsController.php` — payload `mobileApk` di `edit()` + helper `mobileApkPayload()` (cek `public/downloads/kusumavision-nms.apk`, URL, ukuran, mtime), `mobileAppVersion()` (baca `version:` dari `mobile/pubspec.yaml`), dan `humanFilesize()`.
-- `resources/js/Pages/Settings/Index.vue` — prop `mobileApk` + kartu "Aplikasi Android" di tab Umum (bawah Informasi Sistem): tombol **Unduh APK** (link `/downloads/kusumavision-nms.apk`) dengan versi/ukuran/waktu-diperbarui, atau peringatan + petunjuk build bila APK belum ada; import ikon `Download`.
+- `app/Http/Controllers/SettingsController.php` — payload `mobileApk` di `edit()` + helper `mobileApkPayload()` (cek `public/downloads/radius-olt.apk`, URL, ukuran, mtime), `mobileAppVersion()` (baca `version:` dari `mobile/pubspec.yaml`), dan `humanFilesize()`.
+- `resources/js/Pages/Settings/Index.vue` — prop `mobileApk` + kartu "Aplikasi Android" di tab Umum (bawah Informasi Sistem): tombol **Unduh APK** (link `/downloads/radius-olt.apk`) dengan versi/ukuran/waktu-diperbarui, atau peringatan + petunjuk build bila APK belum ada; import ikon `Download`.
 
 Notes:
 
-- Link "latest" tetap `/downloads/kusumavision-nms.apk` (kopi terbaru dari `bin/build-apk.sh`, saat ini `1.1.4+8`); file ber-versi `-v{N}.apk` hanya arsip.
+- Link "latest" tetap `/downloads/radius-olt.apk` (kopi terbaru dari `bin/build-apk.sh`, saat ini `1.1.4+8`); file ber-versi `-v{N}.apk` hanya arsip.
 - Versi dibaca dari `mobile/pubspec.yaml` saat render (fallback `null` bila repo mobile tak ada di server); waktu & ukuran dari mtime/filesize file jadi selalu mengikuti build terakhir tanpa perlu di-hardcode.
 - Diverifikasi: `php -l` bersih, `npm run build` sukses (template Vue kompilasi), ikon `Download` ada di `@lucide/vue`; `php8.3-fpm` di-reload agar opcache mengambil payload baru.
 
@@ -4788,7 +4788,7 @@ Notes:
 - Aurora & node-fiber di-hand-roll (CustomPainter) alih-alih paket `mesh_gradient`/`particles_network` demi kendali performa & reduced-motion; Rive ditunda ke iterasi lanjut.
 - Tiap fase diverifikasi `flutter analyze` (No issues) + `flutter build bundle` (exit 0); APK rilis `flutter build apk --release` sukses (55,2 MB, `1.1.4+8`).
 - **Fix refresh backend sudah live** via `systemctl reload php8.3-fpm` (opcache) — tak perlu update APK. Diagnosa dari `storage/logs/laravel.log` (`Call to undefined method …::isNonZte()` @ `OnuActionController.php:98`); `php -l` bersih; jalur non-ZTE (`getRegisteredOnusByPort`) ada di interface + implementasi C-Data/HiOSO.
-- `versionCode` di-bump tiap iterasi (hingga `+8`) karena versionCode identik membuat Android menolak update; APK juga disalin ber-nama versi (`kusumavision-nms-v{N}.apk`) untuk cache-bust unduhan.
+- `versionCode` di-bump tiap iterasi (hingga `+8`) karena versionCode identik membuat Android menolak update; APK juga disalin ber-nama versi (`radius-olt-v{N}.apk`) untuk cache-bust unduhan.
 
 ### Hapus kredensial ACS hardcoded dari repo (repo publik)
 
@@ -4814,7 +4814,7 @@ Changed:
 Changed:
 
 - `resources/js/Pages/Welcome.vue` — tambah baris kontak GitHub di footer (link ke
-  `https://github.com/Masamune21-dev/KusumaVisionNMS`, `target=_blank` + `rel=noopener`).
+  `https://github.com/indotelyogyaaanetwork-web/radiusolt_v2`, `target=_blank` + `rel=noopener`).
 
 Notes:
 
@@ -4889,7 +4889,7 @@ Notes:
   yang belum termuat (diganti optimistis via `driver`), dan dua APK sebelumnya ber-versionCode sama `1`
   (bump versi supaya sideload dikenali sebagai update).
 - APK di-rebuild via `bin/build-apk.sh` (server 8GB, heap 2g, tak swap-thrash) → 54,5 MB →
-  `public/downloads/kusumavision-nms.apk`. Tidak build sebagai www-data.
+  `public/downloads/radius-olt.apk`. Tidak build sebagai www-data.
 
 ### Halaman Akun mobile + pengaturan & kirim-manual notifikasi FCM dari web
 
@@ -4906,8 +4906,8 @@ Created:
 Changed:
 
 - `mobile/android/app/build.gradle.kts` — **fix crash**: `namespace` dikembalikan ke
-  `net.kusumavision.kusumavision_nms` (cocok package `MainActivity.kt`) sedangkan `applicationId`
-  tetap `net.kusumavision.nms`. Sebelumnya mismatch → `.MainActivity` me-resolve ke class tak ada →
+  `net.radiusolt.radius_olt` (cocok package `MainActivity.kt`) sedangkan `applicationId`
+  tetap `net.radiusolt.olt`. Sebelumnya mismatch → `.MainActivity` me-resolve ke class tak ada →
   `ClassNotFoundException` → app close seketika saat icon dipencet (terverifikasi via `aapt dump badging`).
 - `app/Services/Fcm/FcmAlarmNotifier.php` — `active()` (kredensial + saklar Settings), `broadcast()`
   (kirim manual ke semua device), `sendTest()`; `notify()` kini baca `FcmSetting` (severity/raise/clear/tipe)
@@ -4929,14 +4929,14 @@ Notes:
 
 - **Insiden crash startup**: penyebabnya namespace≠package MainActivity (bawaan dari perubahan
   applicationId di Fase 3), bukan Firebase. Firebase/`google-services.json` valid & konsisten.
-  Setelah fix, `launchable-activity` = `net.kusumavision.kusumavision_nms.MainActivity` (class ada di dex).
+  Setelah fix, `launchable-activity` = `net.radiusolt.radius_olt.MainActivity` (class ada di dex).
 - **Diagnosa tanpa device**: server ini tak ada `/dev/kvm` (emulator tak praktis) & HP tak tercolok;
   root cause ditemukan via inspeksi APK (`aapt`), bukan logcat.
 - **Verifikasi live**: FCM `credentials=YA active=YA devices=1` (HP user sukses daftar token saat login).
   Endpoint `devices/test` & rute `settings.fcm.*` terdaftar; site 200. Push default: major+ saat raise, semua tipe.
 - **Test**: suite terkait **91 passed** + `SettingsFcmTest` 5 passed; `flutter analyze` bersih. Pint bersih.
 - **Deploy**: `migrate --force` (fcm_settings), `npm run build` (tab Settings), `config:cache` +
-  reload php-fpm + `queue:restart`. APK di-rebuild (halaman Akun) → `public/downloads/kusumavision-nms.apk`.
+  reload php-fpm + `queue:restart`. APK di-rebuild (halaman Akun) → `public/downloads/radius-olt.apk`.
 
 ## 2026-07-06
 
@@ -4970,7 +4970,7 @@ nesting=1`, atau jalankan Docker di VM — bukan LXC). Sesuai arahan user, berhe
   EOF` → ulang `build --pull` / pakai image prebuilt §8B; container exit `entrypoint.sh: no such file`
   → CRLF, build ulang; login 500 setelah edit `.env` → simpan LF / kosongkan APP_KEY; Docker Desktop /
   WSL2 tak start). Juga membuang 1 baris duplikat `docker compose tidak dikenal`.
-- `kusumavision-nms-docker.zip` — **diregenerasi** (3.4 MB, 514+ file) dengan perbaikan di atas. Exclude
+- `radius-olt-docker.zip` — **diregenerasi** (3.4 MB, 514+ file) dengan perbaikan di atas. Exclude
   sama seperti versi awal (`.git`/`vendor`/`node_modules`/`bin`/`public/build`), **tanpa secret** (hanya
   `.env.example` + `.env.docker.example`), LF terjaga.
 
@@ -5026,7 +5026,7 @@ Created:
 
 - **Toolchain server** (`/opt`): OpenJDK 17, Android SDK (cmdline-tools, platform-tools,
   platforms;android-35/36, build-tools;35/36), Flutter stable 3.44.4, `/etc/profile.d/flutter.sh`.
-  `bin/build-apk.sh` (build+analyze+salin ke `public/downloads/kusumavision-nms.apk`).
+  `bin/build-apk.sh` (build+analyze+salin ke `public/downloads/radius-olt.apk`).
 - **API baca**: `app/Services/GlobalSearchService.php` (dipakai bersama web `DashboardSearchController`
   + `Api/V1/SearchController`), `Api/V1/{UnconfiguredOnuController,OnuRegistrationController}`,
   `OnuController@portIndex` (+ `OnuInventoryService::forPort`), `app/Services/Zte/OnuRegistrationFormDefaults.php`.
@@ -5046,7 +5046,7 @@ Changed:
 
 - `routes/api.php`: `$apiEnabled=true`, rute baca+tulis+devices, throttle.
 - `DashboardSearchController` → delegasi `GlobalSearchService`. `docs/API.md` diperbarui (write + FCM).
-- `mobile/android`: `applicationId net.kusumavision.nms`, minSdk 23, desugaring, google-services
+- `mobile/android`: `applicationId net.radiusolt.olt`, minSdk 23, desugaring, google-services
   bersyarat (apply hanya bila `google-services.json` ada), signing key.properties opsional.
   `gradle.properties` dikonstrain server 8GB (heap 2g, daemon off, worker 2).
 
@@ -5135,7 +5135,7 @@ Notes:
   walk gagal total sampai ke ONU itu → deteksi outage nyata tetap terjaga.
 - Verifikasi: `HiosoSnmpDriverTest` **5 passed**; suite terkait (`Hioso|Alarm|Poll|CData`) **75 passed**
   (480 assertions); Pint bersih; 0 alarm aktif tersisa di OLT 411.
-- **Deploy**: perubahan menyentuh service/job yang dijalankan worker `kusumavision-worker` →
+- **Deploy**: perubahan menyentuh service/job yang dijalankan worker `radiusolt-worker` →
   `php artisan queue:restart` agar worker memuat kode baru (fix belum aktif tanpa restart).
 
 ## 2026-07-03
@@ -5158,7 +5158,7 @@ Ubuntu). Docker mengemas semuanya jadi container, data persist di volume, jalan 
   source + `public/build` + biner Go.
 - `docker-compose.yml` — service `app` (all-in-one), `db` (postgres:16-alpine), `redis` (redis:7-alpine);
   volumes `pgdata`/`redisdata`/`app_storage`; healthcheck (`/up`, `pg_isready`, `redis-cli ping`);
-  `depends_on service_healthy`; port `${APP_PORT:-8080}:80`. `image: kusumavision/nms:latest` + `build:`
+  `depends_on service_healthy`; port `${APP_PORT:-8080}:80`. `image: radius-olt/nms:latest` + `build:`
   → mendukung 2 mode distribusi (source `--build` / prebuilt `docker load`).
 - `docker/nginx.conf` (root `public/`, `/telnet-ws`→127.0.0.1:6002, fastcgi→127.0.0.1:9000),
   `docker/php.ini` (memory 512M, upload 20M, opcache), `docker/supervisord.conf` (php-fpm, nginx,
@@ -5369,10 +5369,10 @@ KOSONG tapi scan menampilkan 19 ONU, (3) jumlah ONU per port kadang berkurang/ta
 
 **Akar masalah & perbaikan:**
 
-1. **Polling gagal = worker supervisor menjalankan kode LAMA.** `kusumavision-worker` (uptime 2 hari)
+1. **Polling gagal = worker supervisor menjalankan kode LAMA.** `radiusolt-worker` (uptime 2 hari)
    dijalankan sebelum kode HiOSO ada; di kode lama vendor "HiOSO EPON 25355" mengandung "epon" →
    salah diklasifikasikan C-Data EPON → walk OID 17409 → gagal. **Fix:** `supervisorctl restart
-   kusumavision-worker:*` (muat kode baru). Sejak restart, semua poll `success=true`.
+   radiusolt-worker:*` (muat kode baru). Sejak restart, semua poll `success=true`.
    *(Catatan: sempat salah diagnosa — query cek pakai kolom `ok`; kolom sebenarnya `success`.)*
 
 2. **ONU hantu (PON2 = 19, harusnya 0).** Tabel nama `.37.1` memuat slot ter-reserve ber-MAC
@@ -5955,7 +5955,7 @@ Notes:
 
 - **Diverifikasi langsung ke OLT EPON nyata #276** (`172.27.10.103`, OLT-EPON-CDATA-TAYU): 258 ONU, `serial==mac` lama = **0** (sebelumnya 258), `serial=null` = 258, MAC utuh 258. GPON tak terdampak (punya serial sungguhan).
 - **Akar masalah**: OID serial EPON `17409.2.3.4.1.1.28` di firmware ini mengembalikan Hex-STRING MAC yang sama persis dgn kolom MAC `.7`. Bukan bug parsing — memang firmware tak punya serial terpisah utk EPON.
-- **Deploy** (kode diedit langsung di server prod ini — `/var/www/KusumaVisionNMS` dilayani nginx, daemon supervisor di sini; **bukan** edit-di-dev lalu git pull): perubahan `.php` otomatis terbaca opcache (`validate_timestamps=On`, `revalidate_freq=2`, ~2 dtk) — reload `php8.3-fpm` opsional bila ingin instan; `npm run build` untuk perubahan Vue (sudah dijalankan); `queue:restart` tak wajib (baca EPON on-demand via web). Tak perlu migrate/config:cache. Lalu **Refresh** tiap OLT C-Data EPON agar cache `port_onus` lama (serial==mac) ter-tulis ulang dgn serial=null. Sinkron ke GitHub = **push** (`/done`), bukan pull.
+- **Deploy** (kode diedit langsung di server prod ini — `/var/www/RadiusOLT` dilayani nginx, daemon supervisor di sini; **bukan** edit-di-dev lalu git pull): perubahan `.php` otomatis terbaca opcache (`validate_timestamps=On`, `revalidate_freq=2`, ~2 dtk) — reload `php8.3-fpm` opsional bila ingin instan; `npm run build` untuk perubahan Vue (sudah dijalankan); `queue:restart` tak wajib (baca EPON on-demand via web). Tak perlu migrate/config:cache. Lalu **Refresh** tiap OLT C-Data EPON agar cache `port_onus` lama (serial==mac) ter-tulis ulang dgn serial=null. Sinkron ke GitHub = **push** (`/done`), bukan pull.
 
 ### Inventory ONU C-Data GPON V3 via SNMP penuh (CLI jadi enrichment)
 
@@ -6475,7 +6475,7 @@ Notes:
   `buildForCopy` kini melewatinya; WAN dibuat penuh oleh `wan-ip N mode …` (selaras
   `ZteProvisioningScriptBuilder`). Sisa script (register/name/tcont/gemport/service-port/vlan-port/
   wan-ip/tr069/security-mgmt) sudah terbukti sukses di OLT live.
-- Butuh worker queue jalan (`kusumavision-worker`). Setelah ubah kode job → `php artisan queue:restart`.
+- Butuh worker queue jalan (`radiusolt-worker`). Setelah ubah kode job → `php artisan queue:restart`.
   Deploy: migrasi `copy_onu_tasks` dijalankan, worker di-restart.
 - SN GPON unik — pada eksekusi nyata pastikan ONU sudah dipindah fisik / dihapus dari port asal agar
   tidak ditolak OLT. Default "generate dulu" memitigasi risiko. Belum diverifikasi di OLT live.
@@ -7162,7 +7162,7 @@ Changed:
 
 Notes:
 
-- **PENTING — penyebab 500 saat pertama deploy & fix-nya:** meng-import statis komponen yang menarik library dengan banyak `import()` dinamis internal (di sini `@tsparticles/slim`) ke dalam sebuah Inertia page membuat Rollup **menggabungkan facade chunk page** sehingga key `resources/js/Pages/Welcome.vue` **hilang dari Vite manifest**. `app.blade.php` mem-preload `@vite([... "resources/js/Pages/{$page['component']}.vue"])` → `Unable to locate file in Vite manifest` → **HTTP 500**. Solusi: bungkus komponen tsParticles dengan `defineAsyncComponent` (chunk terpisah, facade page tetap utuh). Setelah build, **reload php-fpm** (`systemctl reload php8.3-fpm`) karena Laravel meng-cache manifest Vite di memori per-worker. Diverifikasi: `https://nms.kusumavision.net/` → **HTTP 200**.
+- **PENTING — penyebab 500 saat pertama deploy & fix-nya:** meng-import statis komponen yang menarik library dengan banyak `import()` dinamis internal (di sini `@tsparticles/slim`) ke dalam sebuah Inertia page membuat Rollup **menggabungkan facade chunk page** sehingga key `resources/js/Pages/Welcome.vue` **hilang dari Vite manifest**. `app.blade.php` mem-preload `@vite([... "resources/js/Pages/{$page['component']}.vue"])` → `Unable to locate file in Vite manifest` → **HTTP 500**. Solusi: bungkus komponen tsParticles dengan `defineAsyncComponent` (chunk terpisah, facade page tetap utuh). Setelah build, **reload php-fpm** (`systemctl reload php8.3-fpm`) karena Laravel meng-cache manifest Vite di memori per-worker. Diverifikasi: `https://nms.radiusolt.net/` → **HTTP 200**.
 - Dependency baru: `gsap`, `lenis`, `@tsparticles/engine`, `@tsparticles/slim`, `@number-flow/vue`, `typed.js`. AOS belum di-uninstall (masih di `package.json`) tetapi tidak lagi dipakai di Welcome — bisa dibersihkan terpisah bila tak dipakai halaman lain.
 - Aksesibilitas: semua animasi (partikel, tilt, magnetic, reveal, typed, NumberFlow) dimatikan/diabaikan saat `prefers-reduced-motion: reduce`. Tema dark dipertahankan (sesuai konteks ops/NOC console).
 - Diverifikasi dengan `npm run build` (sukses) + cek key manifest + HTTP 200. Verifikasi visual mendetail (partikel, typed, count-up, tilt bergerak mulus) sebaiknya dicek manual di browser.
@@ -7263,7 +7263,7 @@ Notes:
 
 Created:
 
-- `install.sh` — deploy satu-perintah untuk server Ubuntu kosong (22.04/24.04): pasang runtime (PHP 8.3 + ekstensi, Composer, Node 22, PostgreSQL, Redis, Nginx, Supervisor, Go, Net-SNMP), buat DB + `.env` production, build frontend & Go poller, migrasi, nginx site (+ proxy `/telnet-ws`), daftarkan daemon supervisor (`kusumavision-worker`/`-scheduler`/`-telnet-proxy`), opsional buat admin & UFW, lalu smoke test. Mendukung `--yes` (non-interaktif via env var) dan `--help`; idempotent.
+- `install.sh` — deploy satu-perintah untuk server Ubuntu kosong (22.04/24.04): pasang runtime (PHP 8.3 + ekstensi, Composer, Node 22, PostgreSQL, Redis, Nginx, Supervisor, Go, Net-SNMP), buat DB + `.env` production, build frontend & Go poller, migrasi, nginx site (+ proxy `/telnet-ws`), daftarkan daemon supervisor (`radiusolt-worker`/`-scheduler`/`-telnet-proxy`), opsional buat admin & UFW, lalu smoke test. Mendukung `--yes` (non-interaktif via env var) dan `--help`; idempotent.
 
 Changed:
 
@@ -7289,13 +7289,13 @@ Changed:
 Removed:
 
 - `docs/IMPLEMENTATION_NEXT_STEPS.md`, `docs/PLANNING_NEXT_PHASE.md` — dokumen perencanaan awal yang seluruh langkahnya sudah diimplementasikan (usang). Dikonfirmasi user.
-- `docs/KusumaVision_NMS_Dokumentasi_Fitur.pdf` — PDF deskripsi fitur awal, sudah digantikan README + handbook.
+- `docs/Radius_OLT_Dokumentasi_Fitur.pdf` — PDF deskripsi fitur awal, sudah digantikan README + handbook.
 
 Notes:
 
 - Handbook berbasis kode nyata (bukan PRD); bagian yang masih blueprint (C600 parsial, SSH, TimescaleDB) ditandai eksplisit. Setiap bab punya navigasi prev/next + link silang.
 - File yang dihapus ter-track git → bisa dipulihkan dari history. Tidak ada link aktif (README/CLAUDE.md/handbook) yang rusak.
-- `docs/INSTALLATION_STATUS.md`, `LOCAL_PRODUCTION_HARDENING.md`, `DEMO_DEPLOYMENT.md`, `SMARTOLT_ZTE_C300_C320_GUIDE.md`, `KusumaVision_NMS_PRD.md`, dan 6 PDF C600 dipertahankan.
+- `docs/INSTALLATION_STATUS.md`, `LOCAL_PRODUCTION_HARDENING.md`, `DEMO_DEPLOYMENT.md`, `SMARTOLT_ZTE_C300_C320_GUIDE.md`, `Radius_OLT_PRD.md`, dan 6 PDF C600 dipertahankan.
 
 ## 2026-05-29
 
@@ -7430,17 +7430,17 @@ Changed:
 
 - `resources/js/Components/Dashboard/HeroBanner.vue`, `resources/js/Layouts/GuestLayout.vue`, `resources/js/Pages/Welcome.vue` — ganti tagline/subjudul/title tab jadi "ZTE OLT Management & Provisioning Platform" (lebih sesuai scope ZTE GPON). Frontend di-rebuild (`npm run build`).
 
-### Go-live publik: nms.kusumavision.net via Cloudflare (TLS Full strict) + hardening
+### Go-live publik: nms.radiusolt.net via Cloudflare (TLS Full strict) + hardening
 
 Notes (perubahan ini di tingkat sistem/server, di luar git — didokumentasikan di sini):
 
 - **IP publik** `<IP-publik-server>` di-bind ke `eth0` sebagai alamat sekunder. Server adalah LXC di Proxmox (jaringan di-manage PVE via `/etc/systemd/network/eth0.network`). Agar tak ditimpa PVE, IP ditaruh di drop-in `/etc/systemd/network/eth0.network.d/10-public-ip.conf` (`Address = `<IP-publik-server>`/32`). Catatan: kalau container di-recreate dari panel Proxmox, IP perlu didaftarkan ulang di config container pada host.
-- **nginx** (`/etc/nginx/sites-available/kusumavision-nms` diganti, backup `.bak.*`): server `:80` redirect 301 ke HTTPS; server `:443 ssl http2` melayani app + WebSocket `/telnet-ws`. ACL `allow/deny` LAN lama **dihapus** karena setelah real-IP Cloudflare dipulihkan ACL itu akan memblokir semua pengunjung publik — penguncian origin dipindah ke firewall. Snippet `/etc/nginx/snippets/cloudflare-realip.conf` (`set_real_ip_from` semua rentang CF v4/v6 + `real_ip_header CF-Connecting-IP`) untuk memulihkan IP visitor asli di log/app/fail2ban. `fastcgi_param HTTPS on` + header HSTS ditambahkan.
-- **TLS**: Cloudflare Origin Certificate (SAN `nms.kusumavision.net`, valid s/d 2041) di `/etc/nginx/ssl/origin.{pem,key}` (key `600`). SSL mode Cloudflare **Full (strict)**. Sebelumnya 526 saat masih self-signed; setelah Origin Cert dipasang → HTTP/2 200.
+- **nginx** (`/etc/nginx/sites-available/radius-olt` diganti, backup `.bak.*`): server `:80` redirect 301 ke HTTPS; server `:443 ssl http2` melayani app + WebSocket `/telnet-ws`. ACL `allow/deny` LAN lama **dihapus** karena setelah real-IP Cloudflare dipulihkan ACL itu akan memblokir semua pengunjung publik — penguncian origin dipindah ke firewall. Snippet `/etc/nginx/snippets/cloudflare-realip.conf` (`set_real_ip_from` semua rentang CF v4/v6 + `real_ip_header CF-Connecting-IP`) untuk memulihkan IP visitor asli di log/app/fail2ban. `fastcgi_param HTTPS on` + header HSTS ditambahkan.
+- **TLS**: Cloudflare Origin Certificate (SAN `nms.radiusolt.net`, valid s/d 2041) di `/etc/nginx/ssl/origin.{pem,key}` (key `600`). SSL mode Cloudflare **Full (strict)**. Sebelumnya 526 saat masih self-signed; setelah Origin Cert dipasang → HTTP/2 200.
 - **Firewall (UFW)**: 80/443 dibuka & dikunci hanya ke rentang IP resmi Cloudflare (v4+v6) + LAN privat + subnet admin `<subnet-admin>`. SSH (22) tetap hanya LAN + subnet admin. SSH sudah hardened sebelumnya (`PasswordAuthentication no`, `PermitRootLogin without-password`, pubkey only).
 - **fail2ban** dipasang (`jail.local`): jail `sshd` (efektif penuh, `/var/log/auth.log`, ban 2h), `nginx-http-auth`, `nginx-botsearch`; `ignoreip` mencakup LAN + subnet admin. Catatan: untuk trafik HTTP yang lewat Cloudflare, ban iptables atas IP visitor asli hanya efektif untuk akses langsung-ke-origin; untuk blokir abuse ber-proxy perlu action Cloudflare API / WAF.
-- **App**: `APP_URL=https://nms.kusumavision.net` (backup `.env.bak.*`), `php artisan config:cache`, `queue:restart`, restart daemon telnet-proxy.
-- **Verifikasi**: lokal `https://127.0.0.1` (Host header) → 200; via IP publik → 200; live `https://nms.kusumavision.net` → HTTP/2 **200** (Inertia + assets ke-render), `http://` → 301 ke https. fail2ban 3 jail aktif tanpa error.
+- **App**: `APP_URL=https://nms.radiusolt.net` (backup `.env.bak.*`), `php artisan config:cache`, `queue:restart`, restart daemon telnet-proxy.
+- **Verifikasi**: lokal `https://127.0.0.1` (Host header) → 200; via IP publik → 200; live `https://nms.radiusolt.net` → HTTP/2 **200** (Inertia + assets ke-render), `http://` → 301 ke https. fail2ban 3 jail aktif tanpa error.
 
 ### Landing page tampilkan fitur baru + dokumentasi disesuaikan
 
@@ -7476,7 +7476,7 @@ Changed:
 
 Notes:
 
-- Setup server lokal (di luar repo): daemon di `127.0.0.1:6002` via supervisor `kusumavision-telnet-proxy`; nginx route `location /telnet-ws` → proxy ke daemon (pakai port 80 ber-ACL, firewall tak diubah); `.env` set `TELNET_PROXY_WS_URL=/telnet-ws`.
+- Setup server lokal (di luar repo): daemon di `127.0.0.1:6002` via supervisor `radiusolt-telnet-proxy`; nginx route `location /telnet-ws` → proxy ke daemon (pakai port 80 ber-ACL, firewall tak diubah); `.env` set `TELNET_PROXY_WS_URL=/telnet-ws`.
 - Diverifikasi end-to-end lewat nginx:80 dengan fake telnet lokal: handshake 101, frame encoding benar, IAC ter-strip, auto-login berhasil. IAC filter & ticket round-trip lolos unit test.
 - **Gotcha penting:** `.env` tidak terbaca www-data (root:root 640) → app hanya jalan dengan config ter-cache. `config:clear` saat setup sempat menjatuhkan situs (500 sqlite) + daemon 401; dipulihkan dengan `config:cache`. Selalu `config:cache` + restart daemon setelah ubah `.env`/config telnet; jangan tinggalkan config dalam keadaan ter-clear.
 
@@ -7724,9 +7724,9 @@ Created:
 - `app/Http/Middleware/BlockDemoWrites.php` — tolak semua request non-GET untuk role demo (kecuali logout).
 - `app/Services/Report/ReportService.php` — builder laporan generik (columns/rows/summary) 5 jenis: inventaris ONU, status OLT, riwayat alarm, provisioning, RX power; filter range + per-OLT. Baca skema `last_test_result` (`port_onus.{slot}_{port}.onus`, `rx_power_dbm`).
 - `app/Http/Controllers/ReportController.php` — `index` (Inertia), `exportCsv` (StreamedResponse + BOM UTF-8), `exportPdf` (dompdf landscape).
-- `resources/views/reports/pdf.blade.php` — template PDF berbranding BMKV/KusumaVision.
+- `resources/views/reports/pdf.blade.php` — template PDF berbranding BMKV/Radius OLT.
 - `resources/js/Pages/Reports/Index.vue` — halaman Report: filter jenis/range/OLT (auto-reload), kartu ringkasan, tabel desktop + kartu mobile, badge status berwarna, tombol export CSV/PDF.
-- `database/seeders/DemoSeeder.php` — isi DB demo: user `admin@`/`demo@kusumavision.test`, 2 OLT (`OLT-DEMO-PATI` C320, `OLT-DEMO-JUWANA` C300) dengan `last_test_result` realistis (port up/down, ONU online/offline, RX bervariasi), ~200 polling event/OLT, alarm campuran severity, registrasi provisioning.
+- `database/seeders/DemoSeeder.php` — isi DB demo: user `admin@`/`demo@radiusolt.test`, 2 OLT (`OLT-DEMO-PATI` C320, `OLT-DEMO-JUWANA` C300) dengan `last_test_result` realistis (port up/down, ONU online/offline, RX bervariasi), ~200 polling event/OLT, alarm campuran severity, registrasi provisioning.
 - `docs/DEMO_DEPLOYMENT.md` — panduan deploy instance/DB demo terpisah + peringatan jangan seed ke produksi.
 - `tests/Feature/RoleAccessTest.php`, `tests/Feature/ReportTest.php`, `tests/Feature/DemoSeederTest.php` — 10 test (akses per-role, blokir tulis demo, guard admin terakhir, render report, export CSV/PDF, isi DemoSeeder).
 

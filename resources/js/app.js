@@ -8,7 +8,7 @@ import { ZiggyVue } from '../../vendor/tightenco/ziggy';
 import { i18n, setI18nLocale } from './i18n';
 
 const appName = import.meta.env.VITE_APP_NAME || 'Laravel';
-const chunkReloadKey = 'kusumavision-nms:chunk-reload-at';
+const chunkReloadKey = 'radius-olt:chunk-reload-at';
 
 window.addEventListener('vite:preloadError', (event) => {
     event.preventDefault();

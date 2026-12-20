@@ -19,10 +19,10 @@ Node, PostgreSQL, Redis, Nginx, Supervisor, Go, Net-SNMP), menyiapkan DB + `.env
 
 ```bash
 cd /var/www
-sudo mkdir -p KusumaVisionNMS
-sudo chown "$USER:$USER" KusumaVisionNMS
-git clone https://github.com/Masamune21-dev/KusumaVisionNMS.git KusumaVisionNMS
-cd KusumaVisionNMS
+sudo mkdir -p RadiusOLT
+sudo chown "$USER:$USER" RadiusOLT
+git clone https://github.com/indotelyogyaaanetwork-web/radiusolt_v2.git RadiusOLT
+cd RadiusOLT
 sudo bash install.sh                 # interaktif (tanya bahasa, APP_URL, DB, admin)
 # atau non-interaktif:
 sudo APP_URL=http://nms.example.com ADMIN_EMAIL=admin@example.com ADMIN_PASSWORD=passwordkuat \
@@ -63,7 +63,7 @@ Bagian di bawah menjelaskan langkah **manual** (untuk dev, atau bila ingin paham
 | PHP | 8.2+ (prod pakai 8.3) | ekstensi: `pdo_pgsql`, `redis`/predis, `snmp`, `sqlite3` (untuk test) |
 | Composer | 2.x | |
 | Node.js | 22 / npm 10 | untuk build Vite |
-| PostgreSQL | 14+ | database `kusumavision_nms` |
+| PostgreSQL | 14+ | database `radius_olt` |
 | Redis | — | cache, session, queue |
 | Go | 1.26+ (`install.sh` memasang 1.27 dari go.dev, bukan `golang-go` apt) | hanya untuk build ulang `bin/kv-snmp-poller`; pustaka standarnya ikut terbungkus di biner, jadi pakai rilis yang masih menerima tambalan keamanan |
 | Net-SNMP | — | `snmpget`/`snmpwalk` membantu debugging; PHP ext-snmp dipakai `OltSnmpClient` |
@@ -82,7 +82,7 @@ cp .env.example .env
 php artisan key:generate          # mengisi APP_KEY (WAJIB — dipakai enkripsi secret & tiket telnet)
 
 # 3. Sesuaikan .env (DB, Redis). Untuk dev cepat boleh:
-#    DB_CONNECTION=pgsql + DB_DATABASE=kusumavision_nms
+#    DB_CONNECTION=pgsql + DB_DATABASE=radius_olt
 #    SNMP_POLLER_DRIVER=php (atau go bila binary sudah dibuild)
 
 # 4. Database
@@ -145,7 +145,7 @@ Aktif bila `SNMP_POLLER_DRIVER=go` (`config/services.php`) **dan** binary ada + 
 ```dotenv
 APP_LOCALE=id
 DB_CONNECTION=pgsql
-DB_DATABASE=kusumavision_nms
+DB_DATABASE=radius_olt
 SESSION_DRIVER=redis
 QUEUE_CONNECTION=redis
 CACHE_STORE=redis
@@ -195,7 +195,7 @@ di `.env.example` sengaja kosong — isi `true` hanya bila situs diakses lewat H
 
 Urutan baku (lihat juga LOCAL_PRODUCTION_HARDENING.md):
 ```bash
-cd /var/www/KusumaVisionNMS
+cd /var/www/RadiusOLT
 git pull
 composer install --no-dev --optimize-autoloader
 npm ci && npm run build
@@ -205,7 +205,7 @@ php artisan optimize:clear
 php artisan optimize                 # cache config + route + view
 chown -R www-data:www-data storage bootstrap/cache
 php artisan queue:restart            # worker pakai kode baru
-supervisorctl restart kusumavision-telnet-proxy   # daemon telnet pakai kode baru
+supervisorctl restart radiusolt-telnet-proxy   # daemon telnet pakai kode baru
 ```
 
 ### ⚠️ Gotcha config cache (sangat penting)
@@ -214,7 +214,7 @@ supervisorctl restart kusumavision-telnet-proxy   # daemon telnet pakai kode bar
   ```bash
   php artisan config:cache
   ```
-  lalu **restart daemon** (`queue:restart`, `supervisorctl restart kusumavision-telnet-proxy`).
+  lalu **restart daemon** (`queue:restart`, `supervisorctl restart radiusolt-telnet-proxy`).
 - **`.env` harus `640 root:www-data`** agar user `www-data` bisa membacanya. Bila jadi `root:root`
   dan cache config di-clear, app fallback ke SQLite → **site 500**.
 - **Test SELALU lewat `bash scripts/test.sh`**, tidak pernah `php artisan test` polos:
@@ -232,9 +232,9 @@ supervisorctl restart kusumavision-telnet-proxy   # daemon telnet pakai kode bar
 
 | Program | Perintah | Fungsi |
 |---------|----------|--------|
-| `kusumavision-worker` | `php artisan queue:work redis --tries=1` | Semua job antrean (`PollOltJob`, backup config, salin ONU, TR069 massal, push FCM) |
-| `kusumavision-scheduler` | `php artisan schedule:work` | Jadwal `routes/console.php` (`olts:poll` tiap menit, backup, RX, prune token) |
-| `kusumavision-telnet-proxy` | `php artisan telnet:proxy` | Daemon WS↔telnet (localhost, di-proxy nginx `/telnet-ws`) |
+| `radiusolt-worker` | `php artisan queue:work redis --tries=1` | Semua job antrean (`PollOltJob`, backup config, salin ONU, TR069 massal, push FCM) |
+| `radiusolt-scheduler` | `php artisan schedule:work` | Jadwal `routes/console.php` (`olts:poll` tiap menit, backup, RX, prune token) |
+| `radiusolt-telnet-proxy` | `php artisan telnet:proxy` | Daemon WS↔telnet (localhost, di-proxy nginx `/telnet-ws`) |
 
 Cek: `supervisorctl status`. Setelah ubah kode job/service: **`php artisan queue:restart`**
 (daemon long-lived tidak otomatis memakai kode baru).

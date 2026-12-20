@@ -578,18 +578,18 @@ class SettingsController extends Controller
 
     /**
      * Info APK Android terbaru untuk tombol unduh di Settings.
-     * File "latest" disalin oleh bin/build-apk.sh ke public/downloads/kusumavision-nms.apk.
+     * File "latest" disalin oleh bin/build-apk.sh ke public/downloads/radius-olt.apk.
      */
     private function mobileApkPayload(): array
     {
-        $path = public_path('downloads/kusumavision-nms.apk');
+        $path = public_path('downloads/radius-olt.apk');
         $exists = is_file($path);
 
         return [
             'available' => $exists,
             // ?v=mtime = cache-buster: tiap build baru menghasilkan URL (cache key)
             // baru sehingga CDN/proxy (Cloudflare) tidak menyajikan APK versi lama.
-            'url' => $exists ? url('/downloads/kusumavision-nms.apk').'?v='.(int) filemtime($path) : null,
+            'url' => $exists ? url('/downloads/radius-olt.apk').'?v='.(int) filemtime($path) : null,
             'version' => $this->mobileAppVersion(),
             'size' => $exists ? $this->humanFilesize((int) filesize($path)) : null,
             'updated_at' => $exists

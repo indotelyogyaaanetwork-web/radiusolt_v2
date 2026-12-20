@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kusumavision_nms/models/map_data.dart';
-import 'package:kusumavision_nms/models/odp.dart';
-import 'package:kusumavision_nms/models/onu.dart';
+import 'package:radius_olt/models/map_data.dart';
+import 'package:radius_olt/models/odp.dart';
+import 'package:radius_olt/models/onu.dart';
 
 void main() {
   test('Odp.portLabel kosong saat ODP belum ditautkan ke port', () {

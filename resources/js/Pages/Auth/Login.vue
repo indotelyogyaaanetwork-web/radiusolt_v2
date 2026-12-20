@@ -117,7 +117,7 @@ const submit = () => {
 
         <div class="mt-6 border-t border-white/5 pt-4 text-center text-xs text-slate-500">
             {{ $t('auth.login.need_access') }}
-            <a href="mailto:noc@kusumavision.id" class="font-medium text-cyan-400 hover:text-cyan-300">
+            <a href="mailto:noc@radiusolt.id" class="font-medium text-cyan-400 hover:text-cyan-300">
                 {{ $t('auth.login.contact_admin') }}
             </a>
         </div>

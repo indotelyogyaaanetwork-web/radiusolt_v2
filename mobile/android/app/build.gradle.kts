@@ -22,7 +22,7 @@ if (hasReleaseKeystore) {
 }
 
 android {
-    namespace = "net.kusumavision.kusumavision_nms"
+    namespace = "net.radiusolt.radius_olt"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 

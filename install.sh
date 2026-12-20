@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# install.sh — Deploy KusumaVision NMS pada server Ubuntu fresh (kosong).
+# install.sh — Deploy Radius OLT pada server Ubuntu fresh (kosong).
 #
 # Memasang seluruh runtime (PHP, Composer, Node, PostgreSQL, Redis, Nginx,
 # Supervisor, Go, Net-SNMP), menyiapkan database + .env, build frontend & Go
@@ -34,8 +34,8 @@ GO_VERSION="1.27.3"
 GO_SHA256_AMD64="65efbc80fdc1fa2cd2631cad5b481777a68e8725f34e89f50fc6ac714e379b40"
 GO_SHA256_ARM64="a06e99309dbcbdca1a8ccd2282c3ee146e55930886e26b4f1193269587165f49"
 
-DB_NAME="${DB_NAME:-kusumavision_nms}"
-DB_USER="${DB_USER:-kusumavision}"
+DB_NAME="${DB_NAME:-radius_olt}"
+DB_USER="${DB_USER:-radiusolt}"
 DB_PASSWORD="${DB_PASSWORD:-}"
 
 APP_URL="${APP_URL:-}"
@@ -111,7 +111,7 @@ usage() {
     cat <<'USAGE'
 Usage: sudo bash install.sh [options]
 
-Installs KusumaVision NMS on a fresh Ubuntu 22.04 / 24.04 server: runtimes (PHP,
+Installs Radius OLT on a fresh Ubuntu 22.04 / 24.04 server: runtimes (PHP,
 Composer, Node, PostgreSQL, Redis, Nginx, Supervisor, Go, Net-SNMP), database and
 .env, frontend and Go poller builds, migrations, daemons and the nginx site.
 Safe to re-run.
@@ -124,7 +124,7 @@ Options:
 
 Environment variables (optional, mainly for --yes):
   APP_URL=http://nms.example.com
-  DB_NAME=kusumavision_nms  DB_USER=kusumavision  DB_PASSWORD=...
+  DB_NAME=radius_olt  DB_USER=radiusolt  DB_PASSWORD=...
   PHP_VERSION=8.3
   ADMIN_NAME="Admin"  ADMIN_EMAIL=admin@example.com  ADMIN_PASSWORD=...
   ENABLE_UFW=0|1
@@ -138,7 +138,7 @@ USAGE
     cat <<'USAGE'
 Pemakaian: sudo bash install.sh [opsi]
 
-Memasang KusumaVision NMS di server Ubuntu 22.04 / 24.04 yang masih kosong: runtime
+Memasang Radius OLT di server Ubuntu 22.04 / 24.04 yang masih kosong: runtime
 (PHP, Composer, Node, PostgreSQL, Redis, Nginx, Supervisor, Go, Net-SNMP), database
 dan .env, build frontend & Go poller, migrasi, daemon, dan nginx site.
 Aman dijalankan ulang.
@@ -151,7 +151,7 @@ Opsi:
 
 Environment variable (opsional, terutama untuk --yes):
   APP_URL=http://nms.example.com
-  DB_NAME=kusumavision_nms  DB_USER=kusumavision  DB_PASSWORD=...
+  DB_NAME=radius_olt  DB_USER=radiusolt  DB_PASSWORD=...
   PHP_VERSION=8.3
   ADMIN_NAME="Admin"  ADMIN_EMAIL=admin@example.com  ADMIN_PASSWORD=...
   ENABLE_UFW=0|1
@@ -351,7 +351,7 @@ apt-get install -y \
 
 # Batas unggah PHP: default 2M menolak foto HP (3–8 MB) pada fitur foto ODP.
 # Ditulis sebagai file terpisah supaya tidak menimpa php.ini bawaan distro.
-cat >"/etc/php/${PHP_VERSION}/fpm/conf.d/99-kusumavision-uploads.ini" <<'PHPINI'
+cat >"/etc/php/${PHP_VERSION}/fpm/conf.d/99-radiusolt-uploads.ini" <<'PHPINI'
 ; Foto dokumentasi ODP (dikonversi ke WebP oleh cwebp). Validasi app membatasi 12 MB.
 upload_max_filesize = 16M
 post_max_size = 20M
@@ -526,7 +526,7 @@ ok "$(t "Permission diatur" "Permissions set") (.env = 640 root:${APP_USER})"
 step "$(t "Mengonfigurasi Nginx" "Configuring Nginx")"
 SERVER_NAME="$(printf '%s' "$APP_URL" | sed -E 's#^https?://##; s#/.*$##')"
 PHP_SOCK="/run/php/php${PHP_VERSION}-fpm.sock"
-NGINX_SITE="/etc/nginx/sites-available/kusumavision-nms"
+NGINX_SITE="/etc/nginx/sites-available/radius-olt"
 cat > "$NGINX_SITE" <<NGINX
 server {
     listen 80;
@@ -589,7 +589,7 @@ server {
 }
 NGINX
 
-ln -sf "$NGINX_SITE" /etc/nginx/sites-enabled/kusumavision-nms
+ln -sf "$NGINX_SITE" /etc/nginx/sites-enabled/radius-olt
 [ -e /etc/nginx/sites-enabled/default ] && rm -f /etc/nginx/sites-enabled/default || true
 nginx -t
 systemctl reload nginx
@@ -615,9 +615,9 @@ stdout_logfile=/var/log/supervisor/${name}.log
 stopwaitsecs=15
 SUP
 }
-write_supervisor "kusumavision-worker"       "${PHP_BIN} ${PROJECT_DIR}/artisan queue:work redis --tries=1 --max-time=3600"
-write_supervisor "kusumavision-scheduler"    "${PHP_BIN} ${PROJECT_DIR}/artisan schedule:work"
-write_supervisor "kusumavision-telnet-proxy" "${PHP_BIN} ${PROJECT_DIR}/artisan telnet:proxy"
+write_supervisor "radiusolt-worker"       "${PHP_BIN} ${PROJECT_DIR}/artisan queue:work redis --tries=1 --max-time=3600"
+write_supervisor "radiusolt-scheduler"    "${PHP_BIN} ${PROJECT_DIR}/artisan schedule:work"
+write_supervisor "radiusolt-telnet-proxy" "${PHP_BIN} ${PROJECT_DIR}/artisan telnet:proxy"
 
 supervisorctl reread
 supervisorctl update
@@ -632,7 +632,7 @@ run_artisan optimize
 # artisan dijalankan sbg root -> kembalikan ownership cache ke www-data
 chown -R "${APP_USER}:${APP_USER}" "$PROJECT_DIR/storage" "$PROJECT_DIR/bootstrap/cache"
 run_artisan queue:restart >/dev/null 2>&1 || true
-supervisorctl restart kusumavision-telnet-proxy >/dev/null 2>&1 || true
+supervisorctl restart radiusolt-telnet-proxy >/dev/null 2>&1 || true
 ok "$(t "Cache produksi siap" "Production caches ready")"
 
 # ---------------------------------------------------------------------------
@@ -705,7 +705,7 @@ APP_LOCALE="$APP_LOCALE" bash "$PROJECT_DIR/scripts/check-requirements.sh" || tr
 
 # printf %b (bukan heredoc) supaya kode warna \033 benar-benar ditafsirkan.
 printf '\n%b\n' "${c_green}============================================================${c_reset}"
-printf '%b%s%b\n' "${c_green} " "$(t "KusumaVision NMS terpasang." "KusumaVision NMS is installed.")" "${c_reset}"
+printf '%b%s%b\n' "${c_green} " "$(t "Radius OLT terpasang." "Radius OLT is installed.")" "${c_reset}"
 printf '%b\n\n' "${c_green}============================================================${c_reset}"
 row "URL"                                        "${APP_URL}"
 row "Project dir"                                "${PROJECT_DIR}"
@@ -729,6 +729,6 @@ cat <<DONE
   $(t "PENTING: simpan DB password & password admin di atas. Setelah ubah .env/config jalankan:" \
       "IMPORTANT: keep the DB password and admin password above. After changing .env/config, run:")
     php artisan config:cache && php artisan queue:restart
-    supervisorctl restart kusumavision-telnet-proxy
+    supervisorctl restart radiusolt-telnet-proxy
 
 DONE

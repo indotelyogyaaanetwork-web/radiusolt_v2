@@ -138,7 +138,7 @@ class TelegramNotifier
 
         try {
             foreach ($chunks as $index => $chunk) {
-                $header = '<b>KusumaVision NMS — Alarm</b>'
+                $header = '<b>Radius OLT — Alarm</b>'
                     .($total > 1 ? ' ('.($index + 1).'/'.$total.')' : '')."\n"
                     .'OLT: <b>'.$this->escape((string) $olt->name).'</b>';
 
@@ -165,7 +165,7 @@ class TelegramNotifier
             return ['ok' => false, 'error' => __('alarm.telegram.not_configured')];
         }
 
-        $text = '✅ <b>KusumaVision NMS</b>'."\n"
+        $text = '✅ <b>Radius OLT</b>'."\n"
             .SystemText::get('alarm.telegram.test_ok')
             ."\n\n🕒 ".DisplayTime::stamp();
 

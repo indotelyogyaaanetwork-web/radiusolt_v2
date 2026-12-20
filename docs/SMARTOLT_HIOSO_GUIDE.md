@@ -1,4 +1,4 @@
-# Panduan OLT HiOSO (HA7304 & HA7302) — KusumaVision NMS
+# Panduan OLT HiOSO (HA7304 & HA7302) — Radius OLT
 
 Terakhir diperbarui: 1 Oktober 2026
 
@@ -8,12 +8,12 @@ Terakhir diperbarui: 1 Oktober 2026
 > repo ini**; §12 sudah berisi berkas nyata repo ini. Modul **HsAirPo / HSGQ EPON (12170) dihapus 29 Sep 2026** dan
 > label/deteksi **V-Sol** dibuang (driver ini hanya teruji di HiOSO HA7304 & HA7302).
 
-Referensi integrasi OLT EPON HiOSO berbasis chipset HA7304 di **KusumaVision NMS**. Berisi spec SNMP, OID map, CLI command, quirk transport, parser value, contoh data live, dan pemetaan ke kelas/route/halaman nyata repo ini.
+Referensi integrasi OLT EPON HiOSO berbasis chipset HA7304 di **Radius OLT**. Berisi spec SNMP, OID map, CLI command, quirk transport, parser value, contoh data live, dan pemetaan ke kelas/route/halaman nyata repo ini.
 
 Devices target: HiOSO HA7304 (4 PON) dan HA7302 (2 PON), enterprise SNMP `1.3.6.1.4.1.25355` — keduanya teruji live.
 OLT V-Sol **tidak** didukung driver ini (firmware berbeda) dan tidak lagi dikenali sebagai HiOSO.
 
-> **Status implementasi di KusumaVision NMS.** §1–§6 & §8–§11 (OID/CLI vendor) sudah diverifikasi live & dipakai.
+> **Status implementasi di Radius OLT.** §1–§6 & §8–§11 (OID/CLI vendor) sudah diverifikasi live & dipakai.
 > **§7 memuat template driver dari project lama — bukan penamaan kelas repo ini dan TIDAK berlaku di sini**
 > (dipertahankan sebagai referensi pola; nama file & perilaku nyata ada di §12). Implementasi nyata:
 > - SNMP read: [`HiosoEponSnmpService`](../app/Services/Hioso/HiosoEponSnmpService.php) (implements [`SmartOltSnmpDriver`](../app/Contracts/SmartOltSnmpDriver.php)), di-resolve [`SmartOltSnmpServiceResolver`](../app/Services/SmartOltSnmpServiceResolver.php), scan penuh via [`CDataOltScanner`](../app/Services/CData/CDataOltScanner.php), polling terjadwal [`PollOltJob::pollViaScanner`](../app/Jobs/PollOltJob.php).
@@ -519,7 +519,7 @@ Board: Online (3/4 PON Up)
 ## 7. Implementation Pattern (Template Driver) — ⚠️ TIDAK BERLAKU untuk repo ini
 
 > **Lampiran dari project lain.** Kode di §7 berasal dari project lama (method seperti `setConfig()`,
-> `configureLoginPrompts()`, `sanitizeName()` versi lama) dan **bukan** kelas/perilaku KusumaVision NMS. Beberapa isinya
+> `configureLoginPrompts()`, `sanitizeName()` versi lama) dan **bukan** kelas/perilaku Radius OLT. Beberapa isinya
 > bahkan bertentangan dengan kode sekarang — mis. §7.8 menurunkan `is_online` dari Rx, padahal NMS memakai link-state
 > `.39.1` (§4.3), dan tak ada dukungan HA7302. Dipertahankan hanya sebagai referensi pola; untuk perilaku nyata baca
 > §12 dan kode di `app/Services/Hioso/`.

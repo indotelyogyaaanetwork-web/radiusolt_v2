@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:kusumavision_nms/core/icons.dart';
+import 'package:radius_olt/core/icons.dart';
 
 import '../../core/widgets/kv_art.dart';
 import '../../core/widgets/glass_card.dart';
@@ -58,7 +58,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                         .fadeIn(duration: AppMotion.slow)
                         .scale(begin: const Offset(0.85, 0.85), curve: AppMotion.spring),
                     const SizedBox(height: 20),
-                    Text('KusumaVision NMS',
+                    Text('Radius OLT',
                         style: t.headlineSmall?.copyWith(
                           // Cahaya cyan hanya di tema gelap; di atas putih jadi noda.
                           shadows: [if (AppColors.isDark) const Shadow(color: Color(0x5522D3EE), blurRadius: 20)],

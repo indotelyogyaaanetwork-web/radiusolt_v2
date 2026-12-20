@@ -1,11 +1,11 @@
-# PRD — KusumaVision NMS
+# PRD — Radius OLT
 
 ## FTTH Access Network Management Platform
 
 Versi: 1.0  
 Status: Draft Awal  
 Owner: PT BERKAH MEDIA KUSUMA VISION (BMKV)  
-Product Name: KusumaVision NMS
+Product Name: Radius OLT
 
 > ## Status dokumen (ditinjau terhadap kode, 30 Sep 2026)
 >
@@ -29,7 +29,7 @@ Product Name: KusumaVision NMS
 > | Database PostgreSQL + Redis | ✅ Sesuai. |
 > | TimescaleDB | ❌ Tidak dipakai. Histori Rx di tabel biasa `onu_rx_samples` + ringkasan per jam `onu_rx_hourly`. |
 > | Tabel `olts`, `pon_ports`, `onus`, `optical_metrics`, `traffic_metrics`, `provisioning_logs`, `roles`, `customers` | ❌ Tidak ada dengan nama/bentuk itu. OLT = `snmp_olts`; **ONU & port tidak punya tabel** (status per-OLT di JSON `snmp_olts.last_test_result`); optik = `onu_rx_samples`/`onu_rx_hourly`; tanpa `traffic_metrics`; provisioning = `smartolt_onu_registrations`; role = enum `App\Enums\UserRole` di kolom `users.role`; tanpa tabel pelanggan (nama pelanggan hanya sebagai nama/deskripsi ONU & `customer_name` registrasi). `users` & `alarm_events` ada. |
-> | Deployment Ubuntu + Nginx + Supervisor, Docker-ready | ✅ `install.sh`, supervisor (`kusumavision-worker/-scheduler/-telnet-proxy`), dan mode Docker "appliance" (`docs/DOCKER.md`). |
+> | Deployment Ubuntu + Nginx + Supervisor, Docker-ready | ✅ `install.sh`, supervisor (`radiusolt-worker/-scheduler/-telnet-proxy`), dan mode Docker "appliance" (`docs/DOCKER.md`). |
 > | Fase 2: integrasi MikroTik | ❌ Belum ada. |
 > | Fase 2: Radius | ❌ Belum ada. |
 > | Fase 2: topologi | ✅ Peta ONU/ODP (Leaflet) + relasi ODP→ONU. |
@@ -47,7 +47,7 @@ Product Name: KusumaVision NMS
 
 # 1. Executive Summary
 
-KusumaVision NMS adalah platform modern FTTH Network Management System untuk ISP FTTH sebagai alternatif SmartOLT dan NetNumen.
+Radius OLT adalah platform modern FTTH Network Management System untuk ISP FTTH sebagai alternatif SmartOLT dan NetNumen.
 
 Fokus utama:
 - GPON OLT Management
@@ -207,7 +207,7 @@ Main tables:
 # 9. Branding
 
 ## Product Name
-KusumaVision NMS
+Radius OLT
 
 ## Subtitle
 Unified FTTH Network Management Platform

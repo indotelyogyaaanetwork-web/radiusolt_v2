@@ -27,7 +27,7 @@
 </head>
 <body>
     <div class="header">
-        <div class="brand">KusumaVision NMS</div>
+        <div class="brand">Radius OLT</div>
         <div class="subtitle">PT BERKAH MEDIA KUSUMA VISION &middot; FTTH/GPON Network Management</div>
     </div>
 
@@ -66,7 +66,7 @@
     </table>
 
     <div class="footer">
-        &copy; {{ date('Y') }} KusumaVision NMS &middot; {{ __('reports.pdf_footer') }}
+        &copy; {{ date('Y') }} Radius OLT &middot; {{ __('reports.pdf_footer') }}
     </div>
 </body>
 </html>

@@ -50,7 +50,7 @@ class FcmService {
   static const AndroidNotificationChannel _channel = AndroidNotificationChannel(
     'alarms',
     'Alarm Jaringan',
-    description: 'Notifikasi alarm OLT/ONU KusumaVision NMS',
+    description: 'Notifikasi alarm OLT/ONU Radius OLT',
     importance: Importance.high,
   );
 

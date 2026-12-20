@@ -2,11 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
-import 'package:kusumavision_nms/core/env.dart';
-import 'package:kusumavision_nms/core/providers.dart';
-import 'package:kusumavision_nms/features/auth/server_setup.dart';
-import 'package:kusumavision_nms/models/ftth.dart';
-import 'package:kusumavision_nms/models/map_data.dart';
+import 'package:radius_olt/core/env.dart';
+import 'package:radius_olt/core/providers.dart';
+import 'package:radius_olt/features/auth/server_setup.dart';
+import 'package:radius_olt/models/ftth.dart';
+import 'package:radius_olt/models/map_data.dart';
 
 import 'support/fake_app.dart';
 

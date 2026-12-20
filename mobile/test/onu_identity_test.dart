@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kusumavision_nms/models/onu.dart';
+import 'package:radius_olt/models/onu.dart';
 
 /// Pola yang umum di OLT — nama, deskripsi, dan pelanggan nyaris selalu berisi
 /// hal yang sama, jadi layar detail menampilkan satu. Semua nama di sini fiktif.
